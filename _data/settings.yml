@@ -1,8 +1,9 @@
 maintenance: true
 maintenance_badge: نعمل على التطوير
 maintenance_title: تحت الإنشاء
-maintenance_text: نبني منصة تضع تقنيات البناء الرقمي والواقع الافتراضي والدرون
-  وإنترنت الأشياء في يد أبناء المجتمع. نعود قريباً.
+maintenance_text: >-
+  نبني منصة تضع تقنيات البناء الرقمي والواقع الافتراضي والدرون وإنترنت الأشياء
+  في يد أبناء المجتمع. نعود قريباً.
 preview_key: sifdim-preview-2026
 legal_name: مؤسسة سيفديم للحلول المبتكرة
 legal_name_en: Sifdim Establishment for Innovative Solutions
@@ -11,8 +12,9 @@ address: عسير، المملكة العربية السعودية
 manager_name: سعيد بن أحمد آل جهاش
 manager_title: المدير العام
 docs_title: مركز الوثائق
-docs_lead: السياسات والأدلة الإجرائية المعتمدة في مؤسسة سيفديم. كل وثيقة تُقرأ
-  هنا وتُنزَّل نسخة PDF منها، ولها رقم وإصدار وسجل تعديلات.
+docs_lead: >-
+  السياسات والأدلة الإجرائية المعتمدة في مؤسسة سيفديم. كل وثيقة تُقرأ هنا
+  وتُنزَّل نسخة PDF منها، ولها رقم وإصدار وسجل تعديلات.
 show_nav: true
 sections:
   - about
@@ -28,8 +30,9 @@ sections:
 show_licenses: true
 beta: true
 seo_title: سيفديم | نوقظ قدرات المجتمع، ونمكّنها، ثم نطلقها
-seo_description: "مؤسسة سيفديم للحلول المبتكرة: مظلة مؤسسية لتشغيل أبناء المجتمع
-  في العمل الحر المحوكم، نؤهّلهم عبر مشاريعنا التخصصية ونشغّلهم بعقود موثقة."
+seo_description: >-
+  منظومة سيفديم للحلول المبتكرة: مظلة مؤسسية لتشغيل أبناء المجتمع في العمل الحر
+  المحوكم، نؤهّلهم عبر مشاريعنا التخصصية ونشغّلهم بعقود موثقة.
 logo: /assets/img/logo-on-dark.png
 favicon: /assets/img/favicon.png
 og_image: /assets/img/qatt-band.png
