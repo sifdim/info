@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وطن آل ينفع · زينب آل كليب</title>
+<meta name="description" content="جولة في قرية آل ينفع التراثية بتمنية في عسير، بعين الفنانة زينب آل كليب: التفاصيل التي تستلهم منها أعمالها.">
+<link rel="canonical" href="https://sifdim.sa/artisans/zainab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="وطن آل ينفع · زينب آل كليب">
+<meta property="og:description" content="قريتي التي أستلهم منها: جولة في قرية آل ينفع التراثية وأعمال مستوحاة من تفاصيلها.">
+<meta property="og:url" content="https://sifdim.sa/artisans/zainab/">
+<meta property="og:image" content="https://sifdim.sa/artisans/zainab/img/night.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090d18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* عالم واحد ليلي: سماء القرية ليلاً، ضوء المصابيح الأرضية، وأخضر دهان الأبواب.
+     التخطيط: هبوط من الفضاء، ثم مشاهد ملء الشاشة تُمشى بالتمرير، وبطاقة نص على طرف المشهد. */
+  --night:#090d18;
+  --stone:#1b1712;
+  --ink:#f1e8d8;
+  --muted:#b9ad97;
+  --lamp:#f0b24e;
+  --paint:#46b697;
+  --display:"IBM Plex Sans Arabic","Segoe UI","Tahoma",sans-serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI","Tahoma",sans-serif;
+  --px:0; --py:0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.85;font-size:17px;overflow-x:hidden}
+body.intro{overflow:hidden;height:100vh}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--lamp)}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+
+/* ---------- الهبوط ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:#02040a;transition:opacity 1.4s ease}
+#intro.gone{opacity:0;pointer-events:none}
+#sky,#globe{position:absolute;inset:0;width:100%;height:100%}
+.fog{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#fff 0%,#e9edf3 45%,#aeb9c9 100%);opacity:0;pointer-events:none}
+.hud{position:absolute;inset:16px;pointer-events:none;font-size:13px;letter-spacing:.02em;color:#cfe3ff;font-variant-numeric:tabular-nums}
+.hud div{position:absolute;display:flex;flex-direction:column;gap:2px;line-height:1.4}
+.hud b{font-weight:600;color:#fff;font-size:15px}
+.hud .tl{top:0;right:0}.hud .tr{top:0;left:0;text-align:left}
+.hud .tl::before,.hud .tr::before{content:"";width:26px;height:1px;background:var(--lamp);margin-bottom:6px}
+.hud .tr::before{align-self:flex-end}
+#ilabel{position:absolute;left:0;right:0;bottom:17%;text-align:center;font-family:var(--display);font-size:clamp(2rem,7vw,4.2rem);font-weight:700;text-shadow:0 2px 30px #000;transition:opacity .5s}
+#skip{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35);font:inherit;font-size:14px;padding:.5em 1.4em;border-radius:99px;cursor:pointer;backdrop-filter:blur(6px)}
+#skip:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- السكة الجانبية ---------- */
+.rail{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:11px}
+.rail a{width:11px;height:11px;border-radius:50%;border:1px solid var(--muted);display:block;position:relative;transition:.3s}
+.rail a.on{background:var(--lamp);border-color:var(--lamp);box-shadow:0 0 12px var(--lamp)}
+.rail a span{position:absolute;left:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;background:rgba(0,0,0,.7);padding:1px 8px;opacity:0;pointer-events:none;transition:.2s;color:var(--ink)}
+.rail a:hover span,.rail a:focus-visible span{opacity:1}
+body.intro .rail{display:none}
+
+/* ---------- المشاهد ---------- */
+.scene{position:relative;height:165vh;height:165svh}
+.scene.hero{height:140vh;height:140svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.bg{position:absolute;inset:-5%;will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+.bg img{width:100%;height:100%;object-fit:cover}
+.layers .bg{opacity:0;will-change:transform,opacity}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,7,12,.92) 0%,rgba(5,7,12,.35) 45%,rgba(5,7,12,.15) 100%)}
+.veil{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;will-change:opacity}
+.card{position:absolute;right:clamp(16px,6vw,90px);bottom:clamp(20px,9vh,90px);width:min(34rem,calc(100% - 60px));padding:1.5rem 1.7rem 1.4rem;background:rgba(14,12,10,.88);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%);border-right:2px solid var(--lamp);max-height:72vh;overflow-y:auto}
+.eyebrow{font-size:13px;color:var(--lamp);font-weight:600;letter-spacing:.04em;margin-bottom:.35rem}
+.card h2{font-size:clamp(1.7rem,4.2vw,2.5rem);margin-bottom:.7rem}
+.card p+p{margin-top:.7rem}
+.src{margin-top:.9rem;font-size:12.5px;color:var(--muted);border-top:1px solid rgba(255,255,255,.12);padding-top:.55rem}
+.note{color:var(--paint);font-weight:400}
+
+.hero .shade{background:linear-gradient(to top,rgba(5,7,12,.95) 0%,rgba(5,7,12,.25) 55%,rgba(5,7,12,.45) 100%)}
+.herotext{position:absolute;right:clamp(18px,7vw,110px);left:clamp(40px,7vw,110px);bottom:clamp(40px,12vh,120px)}
+.herotext h1{font-size:clamp(3rem,11vw,7.2rem);line-height:1.15;text-shadow:0 4px 40px rgba(0,0,0,.7)}
+.herotext .sub{font-family:var(--display);font-size:clamp(1.4rem,4vw,2.4rem);color:var(--lamp);margin-top:.2rem}
+.herotext .by{margin-top:1rem;font-size:15px;color:var(--muted)}
+.hint{margin-top:1.6rem;font-size:14px;color:var(--ink);display:inline-flex;align-items:center;gap:.6em}
+.hint::before{content:"";width:1px;height:34px;background:var(--lamp);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* ---------- المقاطع العادية ---------- */
+.band{padding:clamp(3rem,9vh,6rem) clamp(18px,7vw,110px);position:relative;background:var(--night)}
+.band.stone{background:var(--stone)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:2rem 2.5rem;max-width:1100px}
+.facts div{border-top:1px solid rgba(240,178,78,.45);padding-top:.8rem}
+.facts b{display:block;font-family:var(--display);font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.facts span{font-size:14.5px;color:var(--muted)}
+.lead{max-width:44rem;font-size:1.12rem;margin-bottom:2.6rem}
+.lead h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.8rem}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,5vw,4rem);align-items:center;max-width:1200px}
+.two h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:.8rem}
+.two p+p{margin-top:.8rem}
+video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.frame{border:1px solid rgba(240,178,78,.35);padding:8px;background:rgba(0,0,0,.3)}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:var(--lamp) transparent}
+.strip figure{margin:0;flex:0 0 min(78vw,360px);scroll-snap-align:start;min-width:0}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.strip figcaption{font-size:14px;color:var(--muted);margin-top:.5rem}
+.ctrl{display:flex;gap:10px;margin-top:1rem}
+.ctrl button{background:none;border:1px solid var(--lamp);color:var(--lamp);font:inherit;padding:.3em 1.2em;cursor:pointer}
+.ctrl button:hover{background:var(--lamp);color:#111}
+
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4rem}
+.links a{display:inline-flex;flex-direction:column;gap:2px;min-width:200px;padding:.8rem 1.2rem;border:1px solid var(--lamp);color:var(--ink);text-decoration:none;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);background:rgba(240,178,78,.08)}
+.links a:hover{background:var(--lamp);color:#17120a}
+.links a b{font-weight:600;font-size:1.05rem}
+.links a span{font-size:14px;direction:ltr;text-align:right;opacity:.85}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px}
+.pair img{aspect-ratio:3/4;object-fit:cover;width:100%}
+
+.quote{text-align:center;padding:clamp(5rem,18vh,10rem) 20px}
+.quote blockquote{margin:0 auto;max-width:18ch;font-family:var(--display);font-size:clamp(2.4rem,8vw,5.2rem);line-height:1.3;text-wrap:balance}
+.quote cite{display:block;margin-top:1.4rem;font-style:normal;color:var(--lamp);font-size:1rem}
+details{max-width:60rem;border-top:1px solid rgba(255,255,255,.15);padding:1rem 0}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+details ol{padding-right:1.3rem;font-size:15px;color:var(--muted)}
+details li{margin:.5rem 0}
+footer{padding:2rem clamp(18px,7vw,110px) 3rem;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;background:var(--stone)}
+footer button{background:none;border:1px solid var(--muted);color:var(--ink);font:inherit;font-size:14px;padding:.4em 1.2em;cursor:pointer}
+footer button:hover{border-color:var(--lamp);color:var(--lamp)}
+/* توقيع الجهة المطوّرة: هادئ، تحت حقوق صاحبة الصفحة */
+.sig{flex:1 0 100%;display:flex;flex-direction:column;align-items:center;gap:.35rem;margin-top:1.2rem;padding-top:1.6rem;border-top:1px solid rgba(185,173,151,.22);color:var(--muted);text-decoration:none;text-align:center;line-height:1.5}
+.sig img{height:30px;width:auto;opacity:.92;margin-bottom:.3rem}
+.sig .ar{font-size:14px;color:var(--ink)}
+.sig .en{font-size:12.5px;letter-spacing:.02em}
+.sig:hover .ar,.sig:focus-visible .ar{color:var(--lamp)}
+.sig:focus-visible{outline:2px solid var(--lamp);outline-offset:6px}
+
+
+/* ---------- الجولة الافتراضية ---------- */
+.cta{margin-top:1.4rem;display:inline-flex;align-items:center;gap:.6em;background:var(--lamp);color:#17120a;border:0;font:inherit;font-weight:600;font-size:1.05rem;padding:.7em 1.6em;cursor:pointer;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
+.cta:hover{background:#ffd07a}
+.herotext .hint{display:flex;margin-top:1.2rem}
+#tour{position:fixed;inset:0;z-index:40;background:#05060a;display:none}
+#tour.open{display:block}
+#tourgl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#tourgl:active{cursor:grabbing}
+.tbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent);pointer-events:none}
+.tbar>*{pointer-events:auto}
+.tbar .where{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tbtn{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.3);color:var(--ink);font:inherit;font-size:14px;padding:.35em 1em;cursor:pointer}
+.tbtn:hover{border-color:var(--lamp);color:var(--lamp)}
+.tbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#tgyro[hidden]{display:none}
+#tgyro[aria-pressed="true"]{background:var(--lamp);color:#17120a;border-color:var(--lamp)}
+#tcard{position:absolute;right:clamp(12px,4vw,48px);bottom:clamp(74px,12vh,120px);width:min(27rem,calc(100% - 24px));padding:1rem 1.2rem .9rem;background:rgba(10,9,8,.86);border-right:2px solid var(--lamp);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%);transition:opacity .4s,transform .4s;max-height:46vh;overflow-y:auto}
+#tcard.hide{opacity:0;transform:translateY(12px);pointer-events:none}
+#tcard h3{font-size:1.45rem;margin-bottom:.35rem}
+#tcard p{font-size:15px;line-height:1.75}
+#tcard .src{margin-top:.6rem;padding-top:.4rem}
+.tnav{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:10px;align-items:center}
+.tnav .tbtn{padding:.55em 1.5em;font-size:15px}
+.tnav .tbtn.go{background:var(--lamp);color:#17120a;border-color:var(--lamp);font-weight:600}
+.thint{position:absolute;top:58px;left:0;right:0;text-align:center;font-size:13px;color:var(--muted);pointer-events:none;transition:opacity 1s}
+.hsdot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2px solid #fff;background:rgba(240,178,78,.85);cursor:pointer;padding:0;animation:hs 1.8s ease-out infinite}
+.hsdot[hidden]{display:none}
+@keyframes hs{0%{box-shadow:0 0 0 0 rgba(240,178,78,.7)}100%{box-shadow:0 0 0 18px rgba(240,178,78,0)}}
+#tip{position:absolute;max-width:260px;background:#fff8ea;color:#231a0c;font-size:14px;line-height:1.6;padding:.55em .9em;pointer-events:none;transform:translate(-50%,-135%);box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#tip[hidden]{display:none}
+#tact{margin-top:.7rem;background:var(--lamp);color:#17120a;border-color:var(--lamp);font-weight:600}
+#tact[hidden]{display:none}
+#tvid{position:absolute;inset:0;display:none;place-content:center;background:rgba(3,4,8,.92);padding:16px;gap:12px}
+#tvid.show{display:grid}
+#tvid video{width:min(92vw,900px);max-height:74vh}
+#tend{position:absolute;inset:0;display:none;place-content:center;text-align:center;gap:1rem;background:rgba(5,6,10,.82);padding:20px}
+#tend.show{display:grid}
+#tend h3{font-size:clamp(1.8rem,6vw,3rem)}
+@media (prefers-reduced-motion:reduce){.hsdot{animation:none}}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .card{right:12px;left:34px;width:auto;bottom:14px;padding:1.1rem 1.2rem 1rem;max-height:64vh}
+  .rail{left:8px;gap:9px}.rail a{width:9px;height:9px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint::before{animation:none}}
+</style>
+</head>
+<body class="intro">
+
+<div id="intro">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <canvas id="sky" aria-label="هبوط من الفضاء إلى قرية آل ينفع"></canvas>
+  <div class="hud">
+    <div class="tl"><span>خط العرض</span><b id="hlat">—</b><span>خط الطول</span><b id="hlon">—</b></div>
+    <div class="tr"><span>ارتفاع الكاميرا</span><b id="halt">—</b></div>
+  </div>
+  <div id="ilabel">الأرض</div>
+  <div class="fog" id="fog"></div>
+  <button id="skip" type="button">تخطَّ الهبوط</button>
+</div>
+
+<nav class="rail" aria-label="محطات القصة">
+  <a href="#top"><span>الوصول</span></a>
+  <a href="#nafaa"><span>سرّ الاسم</span></a>
+  <a href="#build"><span>البناء</span></a>
+  <a href="#shadakhat"><span>الشداخات</span></a>
+  <a href="#jami"><span>الجامع القديم</span></a>
+  <a href="#madafin"><span>المدافن</span></a>
+  <a href="#abar"><span>الآبار</span></a>
+  <a href="#maa"><span>الماء</span></a>
+  <a href="#tafasil"><span>تفاصيل تلهمني</span></a>
+  <a href="#zainab"><span>من أنا</span></a>
+  <a href="#yad"><span>من الحجر إلى اليد</span></a>
+  <a href="#khitam"><span>الختام</span></a>
+  <a href="#tawasul"><span>استعرض أعمالي</span></a>
+</nav>
+
+
+<div id="tour" role="dialog" aria-label="جولة افتراضية داخل شداخات القرية" aria-modal="true">
+  <canvas id="tourgl"></canvas>
+  <div id="hs"></div>
+  <div id="tip" hidden></div>
+  <div class="tbar">
+    <span class="where" id="twhere">المحطة 1 من 9</span>
+    <span class="tbtns"><button type="button" class="tbtn" id="tgyro" aria-pressed="false" hidden>حرّك الجوال لتلتفت</button><button type="button" class="tbtn" id="tsound" aria-pressed="true">الصوت: يعمل</button><button type="button" class="tbtn" id="texit">خروج</button></span>
+  </div>
+  <div class="thint" id="thint">اسحب أو حرّك الجوال لتلتفت · اسحب للأعلى لتمشي · اضغط النقاط المضيئة</div>
+  <article id="tcard" class="hide"><div class="eyebrow" id="teye"></div><h3 id="ttitle"></h3><p id="ttext"></p><div class="src" id="tsrc"></div><button type="button" class="tbtn" id="tact" hidden>شاهد فيديو الجائزة</button></article>
+  <div class="tnav"><button type="button" class="tbtn" id="tprev">السابقة</button><button type="button" class="tbtn go" id="tnext">المحطة التالية</button></div>
+  <div id="tend"><h3>وصلتَ آخر الدرب</h3><p>جميع أعمالي أستلهمها من قريتي.</p><span class="tbtns" style="justify-content:center;flex-wrap:wrap"><button type="button" class="tbtn go" id="tendvid" style="background:var(--lamp);color:#17120a;border-color:var(--lamp);font-weight:600">شاهد فيديو الجائزة</button><button type="button" class="tbtn" id="tcontact">استعرض أعمالي</button><button type="button" class="tbtn" id="tread">اقرأ القصة كاملة</button><button type="button" class="tbtn" id="tagain">أعد الجولة</button></span></div>
+  <div id="tvid"><video controls playsinline preload="none" poster="img/poster.jpg" src="zainab.mp4" id="tvideo"></video><button type="button" class="tbtn" id="tvclose" style="justify-self:center">إغلاق الفيديو</button></div>
+</div>
+
+<main>
+<header class="scene hero" id="top">
+  <div class="stage">
+    <div class="bg"><img decoding="async" src="img/night.jpg" alt="مبنى حجري في قرية آل ينفع ليلاً وأضواء كاشفة فوق سطحه"></div>
+    <div class="shade"></div>
+    <div class="herotext">
+      <h1>وطن آل ينفع</h1>
+      <div class="sub">قريتي التي أستلهم منها</div>
+      <div class="by">زينب آل كليب · فنانة تشكيلية ومهتمة بالتراث</div>
+      <button type="button" class="cta" id="tourbtn">ابدأ الجولة الافتراضية</button>
+      <div class="hint">أو مرّر للأسفل واقرأ القصة</div>
+    </div>
+    <div class="veil"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="lead">
+    <p>هبطتَ الآن في جبال تمنية، جنوب شرق أبها، حيث تحتضن الجبال قرية حجرية من ثلاث جهات. عُرفت قديماً باسم «وطن آل ينفع» لكثرة سكانها. هذه قريتي، وسأمشي بك فيها كما أراها أنا: تفاصيل صغيرة في الحجر والخشب والجص، ومنها أستلهم أعمالي.</p>
+  </div>
+  <div class="facts">
+    <div><b>17.9954° ش</b><span>42.7668° ق، في مركز تمنية بمنطقة عسير</span></div>
+    <div><b>+3000 عام</b><span>عمر الاستيطان بحسب دراسة ميدانية لعالم آثار سويدي (واس، 2026)</span></div>
+    <div><b>401 مبنى</b><span>تراثي موثّق على نحو 145 ألف متر مربع (الغرابي)</span></div>
+    <div><b>نحو 40 كم</b><span>عن مدينة أبها</span></div>
+  </div>
+</section>
+
+<section class="scene" id="nafaa">
+  <div class="stage">
+    <div class="bg"><img decoding="async" src="img/wall.jpg" alt="باب خشبي قديم في جدار من الحجر والطين"></div>
+    <div class="shade"></div>
+    <article class="card">
+      <div class="eyebrow">المحطة ١ · سرّ الاسم</div>
+      <h2>آل ينفع: اسم قبيلة ووطن</h2>
+      <p>تُنسب القرية إلى قبيلة آل ينفع، أقدم قبائل تمنية وأكبرها، ونسبها إلى ينفع بن بدار بن مالك بن ربيعة بن شهران. وسُميت «وطناً» لكثرة سكانها.</p>
+      <div class="src">الغرابي، مجلة كلية الآداب والعلوم الإنسانية، ع51، نقلاً عن الهمداني · سبق 2020</div>
+    </article>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<section class="scene" id="build">
+  <div class="stage">
+    <div class="bg"><img decoding="async" src="img/raqaf.jpg" alt="بيت طيني في حي الزاوية تعلو جدرانه صفوف من صفائح الحجر"></div>
+    <div class="shade"></div>
+    <article class="card">
+      <div class="eyebrow">المحطة ٢ · البناء</div>
+      <h2>حجر في الأسفل وطين في الأعلى</h2>
+      <p>بيوت القرية من النمط الطيني الحجري المعروف في مرتفعات السراة: أساس من الحجر يرتفع مترين أو ثلاثة، ثم يُكمل البناء بالطين المطعّم بصفائح الحجر، وقاعدة البيت أوسع من سطحه.</p>
+      <p>أما الصفوف البارزة على الجدران فهي «الرَّقَف»: صفائح من الحجر تميل قليلاً إلى الأسفل لتصرف ماء المطر عن الطين.</p>
+      <div class="src">سعوديبيديا: العمارة التقليدية في منطقة عسير (عن هيئة التراث)</div>
+    </article>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<section class="scene tunnel" id="shadakhat" style="height:300vh;height:300svh">
+  <div class="stage">
+    <div class="layers">
+      <div class="bg"><img decoding="async" src="img/s1.jpg" alt="مدخل ممر مسقوف بالخشب في جدار أبيض"></div>
+      <div class="bg"><img decoding="async" src="img/s2.jpg" alt="ممر حجري مسقوف بجذوع الخشب"></div>
+      <div class="bg"><img decoding="async" src="img/s3.jpg" alt="ممر مسقوف فيه لوحة خشبية بأسماء الأحياء"></div>
+      <div class="bg"><img decoding="async" src="img/s4.jpg" alt="ممر ينتهي بضوء ساحة مفتوحة"></div>
+    </div>
+    <div class="shade"></div>
+    <article class="card">
+      <div class="eyebrow">المحطة ٣ · واصل التمرير لتمشي داخلها</div>
+      <h2>الشداخات: دروب تحت البيوت</h2>
+      <p>بيوت القرية متلاصقة، تربطها ممرات مسقوفة تسمى «الشداخات»، وبعضها أنفاق تحت الأرض. 26 شداخة تصل 16 حارة ببعضها، ويبلغ طول الممرات المسقوفة الموثّقة نحو 215 متراً.</p>
+      <div class="src">عدد الشداخات بحسب أهالي القرية · سبق 2020 · الغرابي، ع51</div>
+    </article>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<section class="scene" id="jami">
+  <div class="stage">
+    <div class="bg"><img decoding="async" src="img/minaret.jpg" alt="مئذنة الجامع القديم الأسطوانية وتعلوها مظلة خشبية"></div>
+    <div class="shade"></div>
+    <article class="card">
+      <div class="eyebrow">المحطة ٤ · الجامع القديم</div>
+      <h2>جامع عمره أكثر من ثلاثة عشر قرناً</h2>
+      <p>يذكر المؤرخون أن الجامع القديم بُني نحو عام 105هـ، في العهد الأموي، ولا يزال الأهالي يصلون فيه وفيه حلقة لتحفيظ القرآن. وحوله خمسة مساجد تاريخية أخرى في أنحاء القرية.</p>
+      <div class="src">الغرابي، ع51 · سبق 2020</div>
+    </article>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<section class="scene" id="madafin">
+  <div class="stage">
+    <div class="bg"><img decoding="async" src="img/madfan.jpg" alt="فوهة مدفن حبوب مستديرة منحوتة في الصخر وبجانبها غطاؤها الحجري"></div>
+    <div class="shade"></div>
+    <article class="card">
+      <div class="eyebrow">المحطة ٥ · المدافن وبيت الجماعة</div>
+      <h2>شعير وذرة في قلب الصخر</h2>
+      <p>هذه فوهة «مِدفن» منحوت في الصخر تحت الأرض، عمقه يزيد على مترين وعرضه نحو متر ونصف، يحمي الحبوب من الحرارة والرطوبة والحشرات سنوات. وفي القرية نحو 50 مدفناً.</p>
+      <p>وأشهرها «بيت الجماعة»: غرفة تحت المجلس الرئيس فيها سبعة مدافن تُملأ كل عام من «العُشر» الذي يقدّمه كل مزارع. لا تُفتح أقفالها إلا بحضور الأمناء الذين يختارهم الأهالي جميعاً، ويُصرف ما فيها لإكرام الضيف وإعانة المحتاج وسداد ديون من أثقله الزواج أو البناء.</p>
+      <div class="src">واس: من «العُشر» إلى «المُغلَّقة»، نقلاً عن د. غيثان جريس · سبق 2020 · عاجل 2026</div>
+    </article>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<section class="band stone">
+  <div class="two">
+    <div>
+      <div class="eyebrow">المجلس</div>
+      <h2>مجلس قبيلة وطن آل ينفع</h2>
+      <p>فوق المدافن يجتمع أهل القرية. المجلس كان مكان الضيافة والشورى، ومنه تُدار مؤونة الجماعة.</p>
+      <p>وعلى جدار الحجرة اليوم لوحة خشبية تعرّف الزائر بها: «حجرة تخزين حبوب العشر».</p>
+      <p class="src">واس: حكاية تخزين الحبوب في عسير</p>
+    </div>
+    <div class="pair">
+      <img decoding="async" src="img/majlis.jpg" alt="مدخل مجلس قبيلة وطن آل ينفع ليلاً" loading="lazy">
+      <img decoding="async" src="img/ushr.jpg" alt="لوحة خشبية على جدار حجري كُتب عليها: حجرة تخزين حبوب العشر" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="abar">
+  <div class="stage">
+    <div class="bg"><img decoding="async" src="img/well.jpg" alt="بئر قديمة منحوتة في صخر أحمر"></div>
+    <div class="shade"></div>
+    <article class="card">
+      <div class="eyebrow">المحطة ٦ · الآبار</div>
+      <h2>سبع آبار في صخرة واحدة</h2>
+      <p>في القرية أكثر من 70 بئراً قديمة محفورة في الصخر، أشهرها سبع آبار متجاورة منحوتة في الكتل الصخرية. ويتجاوز عمق بعض آبار القرية 50 متراً.</p>
+      <div class="src">سبق 2020 · سبق 2026</div>
+    </article>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<section class="scene" id="maa">
+  <div class="stage">
+    <div class="bg"><img decoding="async" src="img/farm.jpg" alt="جدار حجري ونخلة صغيرة عند طرف مزارع القرية"></div>
+    <div class="shade"></div>
+    <article class="card">
+      <div class="eyebrow">رحلة الماء</div>
+      <h2>ماء يمشي تحت البيوت</h2>
+      <p>تنساب مياه الآبار والأمطار في قنوات أرضية يمر بعضها تحت البيوت القديمة دون أن يضرها، لتسقي مزارع في منحدر الجبل على بعد نحو 500 متر. ومنها ممر مائي طوله نحو 160 متراً شُق بين الصخور.</p>
+      <p>وبهذا الماء زرع الأهالي القمح والذرة والعدس في مزارع تقارب مساحتها 120 ألف متر مربع.</p>
+      <div class="src">سبق 2020 · عاجل 2026 · واس 2026</div>
+    </article>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<section class="band" id="tafasil">
+  <div class="lead">
+    <div class="eyebrow">دفتر رسوماتي الأول</div>
+    <h2>تفاصيل تلهمني</h2>
+    <p>أبواب محفورة، ونوافذ مؤطّرة بالأخضر، وصفوف حجر تحمي الطين من المطر. يذكر الدكتور علي مرزوق من جامعة الملك خالد أن أبواب عسير تُصنع من خشب الأثل والطلح والعتم وتُدهن بالقطران، وتُزخرف بالحفر والحز والتنقيط بوحدات هندسية كالمعينات والمثلثات والأشرطة المتعرجة، وأن زخرفة الباب تدل على مكانة صاحب البيت.</p>
+    <p class="src">مرزوق، مجلة جامعة الملك خالد للعلوم الإنسانية، مج11، ع2، 2024</p>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="معرض التفاصيل">
+    <figure><img decoding="async" src="img/mosque.jpg" alt="مدخل المسجد القديم وعليه كتابات منقوشة في الجص" loading="lazy"><figcaption>مدخل المسجد وكتابات منقوشة في الجص</figcaption></figure>
+    <figure><img decoding="async" src="img/door.jpg" alt="باب خشبي أبيض بمصراعين وعمود أوسط محفور" loading="lazy"><figcaption>باب بمصراعين وعمود أوسط محفور</figcaption></figure>
+    <figure><img decoding="async" src="img/greendoor.jpg" alt="بيت طيني بابه مزخرف بنقوش خضراء" loading="lazy"><figcaption>نقوش خضراء على باب وعتبة</figcaption></figure>
+    <figure><img decoding="async" src="img/window.jpg" alt="نافذة صغيرة بإطار أخضر فوق ممر" loading="lazy"><figcaption>نافذة بإطار أخضر فوق شداخة</figcaption></figure>
+    <figure><img decoding="async" src="img/ceil.jpg" alt="سقف من جذوع الخشب فوق ممر" loading="lazy"><figcaption>سقف من جذوع العرعر والحجر</figcaption></figure>
+    <figure><img decoding="async" src="img/door2.jpg" alt="ممر داخلي ينتهي بباب قديم" loading="lazy"><figcaption>باب في آخر الممر</figcaption></figure>
+    <figure><img decoding="async" src="img/alley.jpg" alt="زقاق بين جدران حجرية عالية" loading="lazy"><figcaption>زقاق بين جدارين من الحجر</figcaption></figure>
+    <figure><img decoding="async" src="img/tower.jpg" alt="بيت طيني عالٍ وشجرة بزهور بنفسجية" loading="lazy"><figcaption>بيت الرقف والشجرة البنفسجية</figcaption></figure>
+  </div>
+  <div class="ctrl"><button type="button" id="prev">السابق</button><button type="button" id="next">التالي</button></div>
+</section>
+
+<section class="band stone" id="zainab">
+  <div class="two">
+    <div>
+      <div class="eyebrow">من أنا؟</div>
+      <h2>زينب آل كليب</h2>
+      <p>فنانة تشكيلية ومهتمة بالتراث. حصلتُ على المركز الأول في تحدي هدايا الطعام ضمن فوز منطقة عسير بلقب المنطقة العالمية لفنون الطهي 2024، عن «محفظة القهوة السعودية».</p>
+      <p>المحفظة مستوحاة من البقشة النجدية، وعليها زخارف الثوب العسيري المجنّب (المزنّد)، وخيوطها بألوان ثمرة البن وشجرته، وخيط ذهبي يرمز للدلة.</p>
+    </div>
+    <div class="frame"><video controls playsinline preload="metadata" poster="img/poster.jpg" src="zainab.mp4" id="vid"></video></div>
+  </div>
+</section>
+
+<section class="scene" id="yad">
+  <div class="stage">
+    <div class="bg"><img decoding="async" src="img/piece.jpg" alt="يد ترفع لوحة صغيرة بارزة لبيت تراثي أمام المبنى نفسه"></div>
+    <div class="shade"></div>
+    <article class="card">
+      <div class="eyebrow">عملي</div>
+      <h2>من الحجر إلى اليد</h2>
+      <p>من هذه التفاصيل وُلدت هذه القطعة: لوحة صغيرة بارزة لأحد بيوت القرية، أرفعها هنا أمام المبنى الذي ألهمني.</p>
+      <div class="src">عمل زينب آل كليب وتصويرها</div>
+    </article>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<section class="band" id="guests">
+  <div class="two">
+    <div>
+      <div class="eyebrow">لوحاتي على جدران القرية</div>
+      <h2>القرية تستقبل العالم</h2>
+      <p>لوحاتي معلّقة اليوم على جدران القرية الحجرية، في المكان الذي وُلدت منه. ومن زوار القرية ضيوف من الصين، توقفوا أمامها والتقطوا صورة للذكرى.</p>
+    </div>
+    <div class="pair">
+      <img decoding="async" src="img/paintings.jpg" alt="لوحات ملونة معلقة على واجهة مبنى حجري في القرية" loading="lazy">
+      <img decoding="async" src="img/guests.jpg" alt="ضيفان يقفان أمام اللوحات المعلقة على الجدار الحجري ليلاً" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="khitam" style="height:150vh;height:150svh">
+  <div class="stage">
+    <div class="bg"><img decoding="async" src="img/end.jpg" alt="ممر حجري ينتهي بباب مفتوح على ضوء النهار"></div>
+    <div class="shade" style="background:rgba(5,7,12,.55)"></div>
+    <div class="quote" style="position:absolute;inset:0;display:grid;place-content:center">
+      <blockquote>جميع أعمالي أستلهمها من قريتي.</blockquote>
+      <cite>زينب آل كليب</cite>
+    </div>
+    <div class="veil"></div>
+  </div>
+</section>
+
+<section class="band" id="tawasul">
+  <div class="lead" style="margin-bottom:0">
+    <div class="eyebrow">حساباتي</div>
+    <h2>استعرض أعمالي</h2>
+    <p>أصنع قطعاً ولوحات مستوحاة من تفاصيل قريتي. تجد بقية أعمالي في حساباتي:</p>
+    <div class="links">
+      <a href="https://www.instagram.com/zinab_art1436" target="_blank" rel="noopener"><b>إنستغرام</b><span>@zinab_art1436</span></a>
+      <a href="https://www.tiktok.com/@zinab_art1436" target="_blank" rel="noopener"><b>تيك توك</b><span>@zinab_art1436</span></a>
+      <a href="mailto:zinabkulib@gmail.com"><b>البريد الإلكتروني</b><span>zinabkulib@gmail.com</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band stone">
+  <details open>
+    <summary>المراجع</summary>
+    <ol>
+      <li>الغرابي، سلمى عبدالله حسن (جامعة الملك خالد). «الواقع الجغرافي السياحي لقرية آل ينفع التراثية بمنطقة عسير باستخدام نظم المعلومات الجغرافية». مجلة كلية الآداب والعلوم الإنسانية، العدد 51، ص78–107. <a href="https://jfhsc.journals.ekb.eg/article_425563_e0ae4ab61b208e12e63725f36f5afc26.pdf">الرابط</a></li>
+      <li>مرزوق، علي عبدالله (جامعة الملك خالد). «زخارف الأبواب الخشبية في العمارة التقليدية بمنطقة عسير: دراسة تراثية فنية». مجلة جامعة الملك خالد للعلوم الإنسانية، مج11، ع2، ديسمبر 2024.</li>
+      <li>الهمداني، الحسن بن أحمد (ت 334هـ). صفة جزيرة العرب. تحقيق محمد بن علي الأكوع. (النسب منقول عنه بواسطة دراسة الغرابي).</li>
+      <li>وكالة الأنباء السعودية (واس). «من العُشر إلى المُغلَّقة.. حكاية تخزين الحبوب في عسير»، وفيه نقل عن د. غيثان جريس. <a href="https://www.spa.gov.sa/N2436934">الرابط</a></li>
+      <li>وكالة الأنباء السعودية (واس)، 29 يوليو 2026. «قرية آل ينفع.. وجهة تراثية تروي تاريخاً يمتد لأكثر من ثلاثة آلاف عام». <a href="https://sabq.org/article/lh2hpjp">الرابط</a></li>
+      <li>سعوديبيديا، 2022. «العمارة التقليدية في منطقة عسير» (عن هيئة التراث).</li>
+      <li>صحيفة عاجل، 22 أغسطس 2026. <a href="https://ajel.sa/tourism/epc15tuzu">الرابط</a> · صحيفة سبق عن واس، 3 أكتوبر 2020. <a href="https://sabq.org/article/-8pBTyM">الرابط</a></li>
+    </ol>
+  </details>
+</section>
+<footer>
+  <span>تصوير وسرد: زينب آل كليب · الأرقام تقريبية كما وردت في مصادرها · صورة الأرض في مشهد الهبوط: NASA Blue Marble</span>
+  <span class="tbtns"><button type="button" id="tourbtn2">الجولة الافتراضية</button><button type="button" id="replay">أعد الهبوط من الفضاء</button></span>
+  <a class="sig" href="https://sifdim.sa" target="_blank" rel="noopener" aria-label="تطوير ونمذجة سيفديم للحلول المبتكرة، يفتح موقع سيفديم">
+    <img src="img/sifdim.png" alt="Sifdim" width="92" height="30">
+    <span class="ar">تطوير ونمذجة: سيفديم للحلول المبتكرة</span>
+    <span class="en" dir="ltr">Developed and modeled by Sifdim Ecosystem</span>
+  </a>
+</footer>
+</main>
+
+<script src="d3.min.js"></script>
+<script src="three.min.js"></script>
+<script>
+(function(){
+  var LON=42.7668, LAT=17.9954, ABHA=[42.5053,18.2164];
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var body=document.body, intro=document.getElementById("intro");
+  var clamp=function(x){return x<0?0:x>1?1:x};
+  var lerp=function(a,b,t){return a+(b-a)*t};
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+
+  /* ---------- الهبوط ---------- */
+  var raf=0, running=false;
+  function land(){
+    running=false; cancelAnimationFrame(raf);
+    body.classList.remove("intro"); intro.classList.add("gone");
+    setTimeout(function(){intro.style.display="none"},1500);
+    onScroll();
+  }
+  function startIntro(geo,tex){
+    var cv=document.getElementById("sky"), ctx=cv.getContext("2d");
+    var W,H,DPR,stars=[];
+    function size(){DPR=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+      stars=[];for(var i=0;i<260;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.3+.2,Math.random()*6.28]);}
+    var SAT=false,ren,cam,scn,mesh,RAD=Math.PI/180;
+    try{ if(tex&&window.THREE){
+      ren=new THREE.WebGLRenderer({canvas:document.getElementById("globe"),antialias:true,alpha:true});
+      scn=new THREE.Scene(); cam=new THREE.OrthographicCamera(-1,1,1,-1,1,40000); cam.position.z=20000;
+      tex.anisotropy=ren.capabilities.getMaxAnisotropy();
+      mesh=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),new THREE.MeshBasicMaterial({map:tex})); scn.add(mesh); SAT=true; } }catch(err){SAT=false}
+    var size0=size; size=function(){size0(); if(SAT){ren.setPixelRatio(DPR);ren.setSize(W,H,false);cam.left=-W/2;cam.right=W/2;cam.top=H/2;cam.bottom=-H/2;cam.updateProjectionMatrix();}};
+    size(); addEventListener("resize",size);
+    var MAXM=SAT?9:230;
+    var proj=d3.geoOrthographic().clipAngle(90).precision(.4), path=d3.geoPath(proj,ctx);
+    var grat=d3.geoGraticule10();
+    var names=[[0,"الأرض"],[.22,"الجزيرة العربية"],[.46,"منطقة عسير"],[.66,"مركز تمنية"],[.8,"وطن آل ينفع"]];
+    if(SAT)names=[[0,"الأرض"],[.3,"الجزيرة العربية"],[.58,"منطقة عسير"],[.84,"وطن آل ينفع"]];
+    var hlat=document.getElementById("hlat"),hlon=document.getElementById("hlon"),halt=document.getElementById("halt"),lab=document.getElementById("ilabel"),fog=document.getElementById("fog");
+    var DUR=8000, t0=performance.now(); running=true;
+    intro.style.display="";intro.classList.remove("gone");body.classList.add("intro");scrollTo(0,0);
+    function frame(now){
+      if(!running)return;
+      var t=clamp((now-t0)/DUR), cx=W/2, cy=H/2, R0=Math.min(W,H)*.3;
+      var e=ease(clamp(t/.6)), lon=lerp(-28,LON,e), lat=lerp(30,LAT,e);
+      var z=ease(clamp((t-.1)/.78)), mult=Math.pow(MAXM,z), R=R0*mult;
+      proj.rotate([-lon,-lat]).scale(R).translate([cx,cy]);
+      ctx.clearRect(0,0,W,H);
+      var sa=clamp(1-(mult-1)/6);
+      if(sa>0){ctx.fillStyle="#fff";for(var i=0;i<stars.length;i++){var s=stars[i];ctx.globalAlpha=sa*(.45+.45*Math.sin(now/700+s[3]));ctx.beginPath();ctx.arc(s[0],s[1],s[2],0,6.28);ctx.fill();}ctx.globalAlpha=1;}
+      if(SAT){
+        mesh.scale.setScalar(R); mesh.rotation.set(lat*RAD,-(lon+90)*RAD,0,"XYZ"); ren.render(scn,cam);
+        ctx.globalCompositeOperation="destination-out";ctx.beginPath();ctx.arc(cx,cy,R,0,6.28);ctx.fill();ctx.globalCompositeOperation="source-over";
+        var g2=ctx.createRadialGradient(cx,cy,R*.985,cx,cy,R*1.2);g2.addColorStop(0,"rgba(120,185,255,.6)");g2.addColorStop(1,"rgba(120,185,255,0)");
+        ctx.fillStyle=g2;ctx.beginPath();ctx.arc(cx,cy,R*1.2,0,6.28);ctx.arc(cx,cy,R*.985,0,6.28,true);ctx.fill();
+        var sh2=ctx.createRadialGradient(cx-R*.35,cy-R*.35,R*.25,cx,cy,R);sh2.addColorStop(0,"rgba(0,0,10,0)");sh2.addColorStop(1,"rgba(0,0,14,"+(.7*clamp(1-(mult-1)/5)).toFixed(2)+")");
+        ctx.fillStyle=sh2;ctx.beginPath();ctx.arc(cx,cy,R,0,6.28);ctx.fill();
+      } else {
+      var big=R>Math.hypot(W,H);
+      if(!big){
+        var g=ctx.createRadialGradient(cx,cy,R*.96,cx,cy,R*1.22);g.addColorStop(0,"rgba(110,180,255,.55)");g.addColorStop(1,"rgba(110,180,255,0)");
+        ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.22,0,6.28);ctx.fill();
+        var o=ctx.createRadialGradient(cx-R*.35,cy-R*.35,R*.1,cx,cy,R);o.addColorStop(0,"#1d5f9a");o.addColorStop(1,"#071a36");
+        ctx.fillStyle=o;ctx.beginPath();ctx.arc(cx,cy,R,0,6.28);ctx.fill();
+      } else {ctx.fillStyle="#0d3156";ctx.fillRect(0,0,W,H);}
+      ctx.strokeStyle="rgba(255,255,255,.07)";ctx.lineWidth=1;ctx.beginPath();path(grat);ctx.stroke();
+      var fine=clamp((mult-7)/6);
+      if(fine<1){ctx.globalAlpha=1-fine;ctx.fillStyle="#b99b62";ctx.beginPath();path(geo.land);ctx.fill();}
+      if(fine>0){ctx.globalAlpha=fine;ctx.fillStyle="#c2a368";ctx.beginPath();path(geo.region);ctx.fill();}
+      ctx.globalAlpha=1;
+      if(!big){var sh=ctx.createRadialGradient(cx-R*.4,cy-R*.4,R*.2,cx,cy,R);sh.addColorStop(0,"rgba(0,0,10,0)");sh.addColorStop(1,"rgba(0,0,12,.72)");ctx.fillStyle=sh;ctx.beginPath();ctx.arc(cx,cy,R,0,6.28);ctx.fill();}
+      }
+      if(mult>18){var rs=proj([40.6,18.9]);if(rs){ctx.fillStyle="rgba(200,225,255,.75)";ctx.font='400 17px "IBM Plex Sans Arabic",sans-serif';ctx.textAlign="center";ctx.fillText("البحر الأحمر",rs[0],rs[1]);}}
+      var vg=ctx.createRadialGradient(cx,cy,Math.min(W,H)*.25,cx,cy,Math.hypot(W,H)*.6);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,"+(.55*clamp((mult-4)/20)).toFixed(2)+")");ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+      var vis=d3.geoDistance([LON,LAT],[lon,lat])<1.5;
+      if(vis&&t>.18){
+        var p=proj([LON,LAT]), pr=6+4*Math.sin(now/260);
+        ctx.strokeStyle="rgba(240,178,78,.8)";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p[0],p[1],pr+8,0,6.28);ctx.stroke();
+        ctx.fillStyle="#f0b24e";ctx.shadowColor="#f0b24e";ctx.shadowBlur=18;ctx.beginPath();ctx.arc(p[0],p[1],5,0,6.28);ctx.fill();ctx.shadowBlur=0;
+        if(SAT&&t>.5){ctx.font='600 16px "IBM Plex Sans Arabic",sans-serif';ctx.textAlign="center";ctx.fillStyle="#f0b24e";ctx.shadowColor="#000";ctx.shadowBlur=8;ctx.fillText("آل ينفع",p[0],p[1]+34);ctx.shadowBlur=0;}
+        if(mult>45){var a=proj(ABHA);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(a[0],a[1],3.5,0,6.28);ctx.fill();
+          ctx.font='600 15px "IBM Plex Sans Arabic",sans-serif';ctx.textAlign="center";ctx.fillText("أبها",a[0],a[1]-12);
+          ctx.fillStyle="#f0b24e";ctx.fillText("آل ينفع",p[0],p[1]+34);}
+      }
+      hlat.textContent=Math.abs(lat).toFixed(4)+"° "+(lat>=0?"ش":"ج");
+      hlon.textContent=Math.abs(lon).toFixed(4)+"° "+(lon>=0?"ق":"غ");
+      var alt=20000*Math.exp(-9*t);
+      halt.textContent=alt>=10?Math.round(alt).toLocaleString("en")+" كم":Math.round(alt*1000).toLocaleString("en")+" م";
+      var nm=names[0][1];for(var k=0;k<names.length;k++)if(t>=names[k][0])nm=names[k][1];
+      if(lab.textContent!==nm)lab.textContent=nm;
+      fog.style.opacity=clamp((t-(SAT?.8:.84))/(SAT?.17:.13));
+      if(t>=1){land();return;}
+      raf=requestAnimationFrame(frame);
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  var GEO=null,TEX=null;
+  function boot(){
+    if(reduce||!window.d3){land();return;}
+    fetch("geo.json").then(function(r){return r.json()}).then(function(g){GEO=g;
+      if(window.THREE){new THREE.TextureLoader().load("earth.jpg",function(tx){TEX=tx;startIntro(g,tx)},undefined,function(){startIntro(g,null)});}
+      else startIntro(g,null);}).catch(land);
+  }
+  document.getElementById("skip").addEventListener("click",land);
+  document.getElementById("replay").addEventListener("click",function(){if(GEO&&window.d3){scrollTo(0,0);setTimeout(function(){startIntro(GEO,TEX)},50);}else scrollTo(0,0);});
+
+  /* ---------- المشي داخل المشاهد: القيم تلحق بالتمرير بنعومة ---------- */
+  var S=[].slice.call(document.querySelectorAll(".scene")).map(function(el){
+    return {el:el,hero:el.classList.contains("hero"),bg:el.querySelector(".bg"),veil:el.querySelector(".veil"),
+            layers:[].slice.call(el.querySelectorAll(".layers .bg")),cur:0,tgt:0,top:0,h:1,live:false};});
+  var vh=innerHeight, px=0,py=0,tx=0,ty=0, looping=false;
+  function measure(){vh=innerHeight;var y=scrollY;S.forEach(function(o){var r=o.el.getBoundingClientRect();o.top=r.top+y;o.h=r.height;});}
+  function targets(){var y=scrollY;S.forEach(function(o){o.live=(y>o.top-vh*1.5&&y<o.top+o.h+vh*.5);o.tgt=clamp((y-o.top)/(o.h-vh));});}
+  function paint(o){
+    var p=o.cur, par="translate3d("+(-16*px).toFixed(1)+"px,"+(-10*py).toFixed(1)+"px,0) ";
+    if(o.veil){var vIn=o.hero?0:clamp((.07-p)/.07), vOut=clamp((p-.9)/.1);o.veil.style.opacity=reduce?0:(Math.max(vIn,vOut)*.9).toFixed(3);}
+    if(o.layers.length){var n=o.layers.length,f=p*n;
+      for(var i=0;i<n;i++){var q=f-i,op=q<0?0:q>1?0:(q<.14?q/.14:(q>.86&&i<n-1?(1-q)/.14:1));
+        if(i===0&&q<.14)op=1; if(i===n-1&&q>=1)op=1;
+        o.layers[i].style.opacity=op.toFixed(3);
+        if(op>0)o.layers[i].style.transform=par+"scale("+(reduce?1:1+.6*clamp(q)).toFixed(4)+")";}
+    } else if(o.bg){o.bg.style.transform=par+"scale("+(reduce?1:1+.22*p).toFixed(4)+")";}
+  }
+  function loop(){
+    var moving=false; targets();
+    px+=(tx-px)*.08; py+=(ty-py)*.08; if(Math.abs(tx-px)>.002||Math.abs(ty-py)>.002)moving=true;
+    S.forEach(function(o){ if(!o.live)return; var d=o.tgt-o.cur; if(Math.abs(d)>.0004){o.cur+=d*(reduce?1:.13);moving=true;} else o.cur=o.tgt; paint(o); });
+    if(moving)requestAnimationFrame(loop); else looping=false;
+  }
+  function onScroll(){if(!looping){looping=true;requestAnimationFrame(loop);}}
+  function update(){measure();onScroll();}
+  addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",update); addEventListener("load",update);
+  if(!reduce&&matchMedia("(pointer:fine)").matches){
+    addEventListener("pointermove",function(e){tx=(e.clientX/innerWidth)*2-1;ty=(e.clientY/innerHeight)*2-1;onScroll();},{passive:true});
+  }
+
+  /* ---------- السكة ---------- */
+  var links=[].slice.call(document.querySelectorAll(".rail a"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id)});}});},{rootMargin:"-45% 0px -45% 0px"});
+    links.forEach(function(a){var el=document.getElementById(a.getAttribute("href").slice(1));if(el)io.observe(el);});
+  }
+
+  /* ---------- المعرض ---------- */
+  var strip=document.getElementById("strip");
+  function step(d){var w=strip.querySelector("figure").getBoundingClientRect().width+18;strip.scrollBy({left:-d*w,behavior:"smooth"});}
+  document.getElementById("next").addEventListener("click",function(){step(1)});
+  document.getElementById("prev").addEventListener("click",function(){step(-1)});
+  strip.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){step(1);e.preventDefault();}if(e.key==="ArrowRight"){step(-1);e.preventDefault();}});
+
+  update(); boot();
+})();
+</script>
+
+<script>
+/* ---------- الجولة الافتراضية: شداخة ثلاثية الأبعاد، نقاط مضيئة، وصوت مولَّد ---------- */
+(function(){
+  var btn=document.getElementById("tourbtn"), btn2=document.getElementById("tourbtn2"), wrap=document.getElementById("tour");
+  function webgl(){try{var c=document.createElement("canvas");return !!(window.THREE&&(c.getContext("webgl")||c.getContext("experimental-webgl")));}catch(e){return false}}
+  if(!webgl()){btn.hidden=true;btn2.hidden=true;return;}
+  var ST=[
+    {img:"wall",eye:"المحطة ١ · سرّ الاسم",t:"آل ينفع: اسم قبيلة ووطن",x:"تُنسب القرية إلى قبيلة آل ينفع، أقدم قبائل تمنية وأكبرها. وسُميت «وطناً» لكثرة سكانها.",s:"الغرابي، ع51 · سبق 2020",
+     hs:[[.48,.42,"باب خشبي بمصراعين. أبواب عسير تُدهن بالقطران لحمايتها من الحشرات والرطوبة."],[.5,.66,"«الحَدْبة»: حلق الباب الأعلى، جذع يحمل الجدار فوق المدخل."],[.45,.86,"طين مطعّم بصفائح الحجر فوق أساس حجري."]]},
+    {img:"raqaf",eye:"المحطة ٢ · البناء",t:"حجر في الأسفل وطين في الأعلى",x:"أساس من الحجر يرتفع مترين أو ثلاثة، ثم طين مطعّم بصفائح الحجر، وقاعدة البيت أوسع من سطحه.",s:"سعوديبيديا (عن هيئة التراث)",
+     hs:[[.35,.8,"«الرَّقَف»: صفائح من الحجر تميل إلى الأسفل لتصرف ماء المطر عن الطين."],[.5,.7,"نافذة صغيرة مدهونة بالأخضر."],[.45,.42,"شداخة تمر تحت البيت إلى حي الزاوية."]]},
+    {img:"s2",eye:"المحطة ٣ · الشداخات",t:"دروب تحت البيوت",x:"ممرات مسقوفة تربط البيوت المتلاصقة، وبعضها أنفاق تحت الأرض. 26 شداخة تصل 16 حارة ببعضها.",s:"العدد بحسب أهالي القرية · سبق 2020",
+     hs:[[.5,.8,"سقف من جذوع الخشب، وفوقه حجر وطين يحمل البيت."],[.33,.07,"إضاءة أرضية أُضيفت مع ترميم الساحات والممرات."],[.6,.45,"في آخر الممر شداخة ثانية: الدروب متصلة ببعضها."]]},
+    {img:"minaret",eye:"المحطة ٤ · الجامع القديم",t:"أكثر من ثلاثة عشر قرناً",x:"يذكر المؤرخون أن الجامع القديم بُني نحو عام 105هـ في العهد الأموي، ولا يزال الأهالي يصلون فيه.",s:"الغرابي، ع51 · سبق 2020",
+     hs:[[.58,.84,"مظلة من الخشب تعلو المئذنة."],[.52,.45,"مئذنة أسطوانية مكسوّة بالجص."],[.62,.62,"فتحات صغيرة في بدن المئذنة."]]},
+    {img:"madfan",eye:"المحطة ٥ · المدافن",t:"شعير وذرة في قلب الصخر",x:"«المِدفن» منحوت في الصخر ويحمي الحبوب سنوات. وفي «بيت الجماعة» سبعة مدافن تُملأ من «العُشر» ولا تُفتح إلا بحضور الأمناء.",s:"واس (عن د. غيثان جريس) · سبق 2020",
+     hs:[[.36,.42,"فوهة المدفن. عمقه يزيد على مترين وعرضه نحو متر ونصف."],[.3,.84,"غطاء حجري مستدير يُحكم به إغلاق الفوهة."]]},
+    {img:"well",ar:1.5,eye:"المحطة ٦ · الآبار",t:"سبع آبار في صخرة واحدة",x:"أكثر من 70 بئراً قديمة محفورة في الصخر، أشهرها سبع متجاورة. ويتجاوز عمق بعض آبار القرية 50 متراً.",s:"سبق 2020 · سبق 2026",
+     hs:[[.5,.42,"بئر منحوتة في الصخر الأحمر."]]},
+    {img:"farm",eye:"رحلة الماء",t:"ماء يمشي تحت البيوت",x:"قنوات أرضية يمر بعضها تحت البيوت دون أن يضرها، تسقي مزارع في منحدر الجبل على بعد نحو 500 متر.",s:"سبق 2020 · عاجل 2026",
+     hs:[[.75,.45,"طرف المزارع التي يصلها ماء الآبار والأمطار."],[.2,.6,"جدار حجري عند طرف المزارع."]]},
+    {img:"piece",eye:"عملي",t:"من الحجر إلى اليد",x:"من هذه التفاصيل وُلدت هذه القطعة: لوحة صغيرة بارزة لأحد بيوت القرية، أرفعها أمام المبنى الذي ألهمني.",s:"عمل زينب آل كليب",
+     hs:[[.55,.38,"لوحتي: بيت من بيوت القرية بنوافذه وصفوف جدرانه."],[.45,.75,"المبنى الذي ألهمني."]]},
+    {img:"paintings",eye:"لوحاتي على جدران القرية",t:"القرية تستقبل العالم",x:"لوحاتي معلّقة اليوم على جدران القرية الحجرية، في المكان الذي وُلدت منه. ومن زوارها ضيوف من الصين توقفوا أمامها.",s:"تصوير زينب آل كليب",
+     hs:[[.62,.42,"لوحاتي معلّقة على واجهة المبنى الحجري."]]},
+    {img:"poster",ar:1.777,act:1,eye:"من أنا؟",t:"محفظة القهوة السعودية",x:"أنا زينب آل كليب، فنانة تشكيلية ومهتمة بالتراث. حصلتُ على المركز الأول في تحدي هدايا الطعام ضمن فوز عسير بلقب المنطقة العالمية لفنون الطهي 2024.",s:"اضغط الزر لمشاهدة فيديو الجائزة",
+     hs:[[.5,.5,"المحفظة مستوحاة من البقشة النجدية، وعليها زخارف الثوب العسيري المجنّب."]]},
+    {img:"end",eye:"الختام",t:"جميع أعمالي أستلهمها من قريتي",x:"واصل المشي نحو الضوء لتصل آخر الدرب.",s:"زينب آل كليب",hs:[]}
+  ];
+  var SIDE=["s1","door","s3","greendoor","ceil","window","s4","door2","alley","tower","stairs","paintings","majlis","guests","mosque","ushr"];
+  var GAP=14, N=ST.length, W=3.6, H=4.3, Z0=6, ZEND=-(N-1)*GAP-7;
+  var ren,scn,cam,built=false,open=false,raf=0;
+  var z=Z0,tz=Z0,yaw=0,tyaw=0,pit=0,tpit=0,stepAcc=0,cur=-1,hsBtns=[];
+  var cv=document.getElementById("tourgl"),card=document.getElementById("tcard"),hsBox=document.getElementById("hs"),tip=document.getElementById("tip"),tend=document.getElementById("tend");
+  var loader;
+
+  function canvasTex(w,h,draw,rx,ry){var c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);return t;}
+  function stones(g,w,h,hue,l0,l1){g.fillStyle="#120e0a";g.fillRect(0,0,w,h);var y=0;while(y<h){var rh=14+Math.random()*18,x=-Math.random()*40;while(x<w){var rw=24+Math.random()*52;g.fillStyle="hsl("+(hue+Math.random()*10)+","+(14+Math.random()*10)+"%,"+(l0+Math.random()*(l1-l0))+"%)";g.fillRect(x+1.5,y+1.5,rw-3,rh-3);x+=rw;}y+=rh;}}
+  function build(){
+    ren=new THREE.WebGLRenderer({canvas:cv,antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    scn=new THREE.Scene();scn.background=new THREE.Color(0x05060a);scn.fog=new THREE.FogExp2(0x05060a,.06);
+    cam=new THREE.PerspectiveCamera(68,1,.1,120);cam.rotation.order="YXZ";
+    loader=new THREE.TextureLoader();
+    var L=Z0-ZEND+30, zc=(Z0+10+ZEND-20)/2;
+    var wallT=canvasTex(1024,512,function(g,w,h){stones(g,w,h,24,8,17);for(var i=0;i<5000;i++){g.fillStyle="rgba(0,0,0,"+(Math.random()*.25)+")";g.fillRect(Math.random()*w,Math.random()*h,2,2);}var r=g.createRadialGradient(w/2,h,10,w/2,h,h*.62);r.addColorStop(0,"rgba(255,170,70,.55)");r.addColorStop(1,"rgba(255,170,70,0)");g.globalCompositeOperation="lighter";g.fillStyle=r;g.fillRect(0,0,w,h);},L/7,1);
+    var floorT=canvasTex(512,512,function(g,w,h){stones(g,w,h,20,10,20);},1.5,L/3.6);
+    var woodT=canvasTex(64,256,function(g,w,h){g.fillStyle="#5a4630";g.fillRect(0,0,w,h);for(var i=0;i<60;i++){g.strokeStyle="rgba("+(20+Math.random()*60)+","+(15+Math.random()*30)+",10,.5)";g.beginPath();var x=Math.random()*w;g.moveTo(x,0);g.lineTo(x+Math.random()*8-4,h);g.stroke();}});
+    var wm=new THREE.MeshBasicMaterial({map:wallT}), fm=new THREE.MeshBasicMaterial({map:floorT});
+    var wl=new THREE.Mesh(new THREE.PlaneGeometry(L,H),wm);wl.rotation.y=Math.PI/2;wl.position.set(-W/2,H/2,zc);scn.add(wl);
+    var wr=new THREE.Mesh(new THREE.PlaneGeometry(L,H),wm);wr.rotation.y=-Math.PI/2;wr.position.set(W/2,H/2,zc);scn.add(wr);
+    var fl=new THREE.Mesh(new THREE.PlaneGeometry(W,L),fm);fl.rotation.x=-Math.PI/2;fl.position.set(0,0,zc);scn.add(fl);
+    var cl=new THREE.Mesh(new THREE.PlaneGeometry(W,L),new THREE.MeshBasicMaterial({color:0x0c0a08}));cl.rotation.x=Math.PI/2;cl.position.set(0,H,zc);scn.add(cl);
+    var nb=Math.floor(L/1.1), beams=new THREE.InstancedMesh(new THREE.CylinderGeometry(.11,.13,W+.3,7),new THREE.MeshBasicMaterial({map:woodT}),nb), m=new THREE.Object3D();
+    for(var i=0;i<nb;i++){m.position.set((Math.random()-.5)*.1,H-.22-Math.random()*.12,zc+L/2-i*1.1-Math.random()*.4);m.rotation.set(0,(Math.random()-.5)*.14,Math.PI/2+(Math.random()-.5)*.05);var sc=.8+Math.random()*.6;m.scale.set(sc,1,sc);m.updateMatrix();beams.setMatrixAt(i,m.matrix);}
+    scn.add(beams);
+    /* مصابيح أرضية */
+    var glowT=canvasTex(64,64,function(g){var r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,"rgba(255,225,160,1)");r.addColorStop(.3,"rgba(255,180,80,.55)");r.addColorStop(1,"rgba(255,180,80,0)");g.fillStyle=r;g.fillRect(0,0,64,64);});
+    var gm=new THREE.SpriteMaterial({map:glowT,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,transparent:true});
+    for(var zz=Z0+3;zz>ZEND-6;zz-=7){[-1,1].forEach(function(sd){var sp=new THREE.Sprite(gm);sp.scale.set(1.3,1.3,1);sp.position.set(sd*(W/2-.25),.12,zz);scn.add(sp);});}
+    /* البوابات */
+    ST.forEach(function(o,i){
+      o.z=-i*GAP; o.pw=3; o.ph=4; if(o.ar){o.pw=3.3;o.ph=3.3/o.ar;}
+      o.mat=new THREE.MeshBasicMaterial({color:0x2a2018,transparent:true,fog:false});
+      o.mesh=new THREE.Mesh(new THREE.PlaneGeometry(o.pw,o.ph),o.mat);o.mesh.position.set(0,o.ph===4?2.08:2,o.z);scn.add(o.mesh);o.loaded=false;
+    });
+    /* صور الجدران */
+    SIDE.forEach(function(n,i){
+      var seg=i%(N-1)+ (i>=N-1?0:0), sd=i%2?1:-1, zz=-(Math.floor(i/2))*GAP-GAP/2+(i%2?1.2:-1.2);
+      if(zz<ZEND+4)return;
+      var mat=new THREE.MeshBasicMaterial({color:0x2a2018});
+      var fr=new THREE.Mesh(new THREE.PlaneGeometry(1.62,2.12),new THREE.MeshBasicMaterial({color:0xc48a3a}));
+      var pm=new THREE.Mesh(new THREE.PlaneGeometry(1.5,2),mat);
+      [fr,pm].forEach(function(q,k){q.rotation.y=-sd*Math.PI/2;q.position.set(sd*(W/2-.04-k*.01),1.9,zz);scn.add(q);});
+      SIDE[i]={img:n,mat:mat,z:zz,loaded:false};
+    });
+    /* نقاط مضيئة */
+    ST.forEach(function(o,i){o.btns=o.hs.map(function(h){var b=document.createElement("button");b.type="button";b.className="hsdot";b.hidden=true;b.setAttribute("aria-label",h[2]);
+      b.addEventListener("click",function(e){buzz(20);tip.textContent=h[2];tip.style.left=b.style.left;tip.style.top=b.style.top;tip.hidden=false;clearTimeout(tip._t);tip._t=setTimeout(function(){tip.hidden=true},6000);e.stopPropagation();});hsBox.appendChild(b);return b;});});
+    built=true; resize();
+  }
+  function lazy(o,d){
+    if(!o.mat||typeof o==="string")return;
+    if(!o.loaded&&d>-12&&d<46){o.loaded=true;loader.load("img/"+o.img+".jpg",function(t){t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;o.mat.map=t;o.mat.color.set(0xffffff);o.mat.needsUpdate=true;o.tex=t;});}
+    else if(o.loaded&&o.tex&&(d<-40||d>70)){o.mat.map=null;o.mat.color.set(0x2a2018);o.mat.needsUpdate=true;o.tex.dispose();o.tex=null;o.loaded=false;}
+  }
+  function resize(){if(!built)return;var w=wrap.clientWidth,h=wrap.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?78:66;cam.updateProjectionMatrix();}
+  var v3;
+  function frame(){
+    if(!open)return; raf=requestAnimationFrame(frame);
+    tz=Math.max(ZEND,Math.min(Z0,tz)); var pz=z; z+=(tz-z)*.085; yaw+=(tyaw-yaw)*.12; pit+=(tpit-pit)*.12;
+    stepAcc+=Math.abs(z-pz); if(stepAcc>.85){stepAcc=0;step();}
+    var bob=Math.sin(z*3.6)*.035;
+    cam.position.set(Math.sin(z*.9)*.05,1.62+bob,z); cam.rotation.set(pit,yaw,0);
+    var near=-1,nd=1e9;
+    ST.forEach(function(o,i){var d=z-o.z; lazy(o,d);
+      if(d<=.2){o.mesh.visible=false;} else {o.mesh.visible=true;o.mat.opacity=Math.max(0,Math.min(1,(d-.5)/2.2));}
+      if(d>1.2&&d<nd){nd=d;near=i;}});
+    SIDE.forEach(function(o){if(o.mat)lazy(o,z-o.z);});
+    if(near!==cur){cur=near; if(near>=0){var o=ST[near];document.getElementById("teye").textContent=o.eye;document.getElementById("ttitle").textContent=o.t;document.getElementById("ttext").textContent=o.x;document.getElementById("tsrc").textContent=o.s;document.getElementById("twhere").textContent="المحطة "+(near+1)+" من "+N;document.getElementById("tact").hidden=!o.act;tip.hidden=true;}}
+    card.classList.toggle("hide",!(near>=0&&nd<11.5));
+    ren.render(scn,cam);
+    v3=v3||new THREE.Vector3(); var w=wrap.clientWidth,h=wrap.clientHeight;
+    ST.forEach(function(o,i){var show=(i===near&&nd>2.6&&nd<9.5);
+      o.btns.forEach(function(b,k){ if(!show){if(!b.hidden)b.hidden=true;return;}
+        var hh=o.hs[k]; v3.set((hh[0]-.5)*o.pw,o.mesh.position.y+(hh[1]-.5)*o.ph,o.z+.02).project(cam);
+        var ok=v3.z<1&&Math.abs(v3.x)<.96&&Math.abs(v3.y)<.9; b.hidden=!ok; if(ok){b.style.left=((v3.x+1)/2*w).toFixed(1)+"px";b.style.top=((1-v3.y)/2*h).toFixed(1)+"px";}});});
+    tend.classList.toggle("show",z<ZEND+1.2);
+  }
+  function goStation(i){i=Math.max(0,Math.min(N-1,i));tz=ST[i].z+5.6;if(gyro){gbase=null;}else{tyaw=0;tpit=0;}}
+  function curStation(){var i=Math.round((5.6-tz)/GAP);return Math.max(0,Math.min(N-1,i));}
+
+  /* ---------- الصوت ---------- */
+  var AC=null,master=null,noiseBuf=null,soundOn=true,foot=0;
+  function audio(){
+    if(AC)return; var A=window.AudioContext||window.webkitAudioContext; if(!A)return;
+    try{AC=new A();master=AC.createGain();master.gain.value=soundOn?1:0;master.connect(AC.destination);
+      noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);var d=noiseBuf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+      var src=AC.createBufferSource();src.buffer=noiseBuf;src.loop=true;var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=380;var g=AC.createGain();g.gain.value=.05;
+      var lfo=AC.createOscillator();lfo.frequency.value=.13;var lg=AC.createGain();lg.gain.value=.03;lfo.connect(lg);lg.connect(g.gain);lfo.start();
+      src.connect(lp);lp.connect(g);g.connect(master);src.start();}catch(e){AC=null}
+  }
+  var canVib=("vibrate" in navigator)&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function buzz(ms){if(canVib&&soundOn){try{navigator.vibrate(ms);}catch(e){}}}
+  function step(){
+    buzz(foot%2?9:14);
+    if(!AC||!soundOn){foot++;return;} try{var t=AC.currentTime,src=AC.createBufferSource();src.buffer=noiseBuf;var bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=(foot++%2?150:190)+Math.random()*30;bp.Q.value=1.2;
+      var g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.16);
+      src.connect(bp);bp.connect(g);g.connect(master);src.start(t,Math.random(),.2);}catch(e){}
+  }
+  var sb=document.getElementById("tsound");
+  sb.addEventListener("click",function(){soundOn=!soundOn;sb.textContent=soundOn?"الصوت: يعمل":"الصوت: متوقف";sb.setAttribute("aria-pressed",soundOn);if(master)master.gain.value=soundOn?1:0;});
+
+  /* ---------- الالتفات بتحريك الجوال ---------- */
+  var gyro=false,gbase=null,ggot=false,gb=document.getElementById("tgyro"),RADg=Math.PI/180;
+  if(window.DeviceOrientationEvent&&matchMedia("(pointer:coarse)").matches)gb.hidden=false;
+  function onOri(e){
+    if(!gyro||!open)return; if(e.beta==null&&e.gamma==null)return; ggot=true;
+    var yawDeg; if(e.alpha!=null){if(gbase==null)gbase=e.alpha;yawDeg=e.alpha-gbase;if(yawDeg>180)yawDeg-=360;if(yawDeg<-180)yawDeg+=360;} else yawDeg=-(e.gamma||0)*1.2;
+    tyaw=Math.max(-1.1,Math.min(1.1,yawDeg*RADg));
+    if(e.beta!=null)tpit=Math.max(-.45,Math.min(.45,(e.beta-90)*RADg*.8));
+  }
+  function gyroOn(){gyro=true;gbase=null;ggot=false;gb.setAttribute("aria-pressed","true");gb.textContent="الالتفات بالجوال: يعمل";addEventListener("deviceorientation",onOri);
+    setTimeout(function(){if(gyro&&!ggot){gyroOff();gb.textContent="غير متاح على هذا الجهاز";}},2000);}
+  function gyroOff(){gyro=false;removeEventListener("deviceorientation",onOri);gb.setAttribute("aria-pressed","false");gb.textContent="حرّك الجوال لتلتفت";tpit=0;}
+  gb.addEventListener("click",function(){
+    if(gyro){gyroOff();return;}
+    var D=window.DeviceOrientationEvent;
+    if(D&&typeof D.requestPermission==="function"){D.requestPermission().then(function(){gyroOn();}).catch(function(){gyroOn();});}
+    else gyroOn();
+  });
+
+  /* ---------- فتح وإغلاق ---------- */
+  function openTour(){
+    if(!built){try{build();}catch(e){btn.hidden=true;btn2.hidden=true;return;}}
+    audio(); if(AC&&AC.state==="suspended")AC.resume();
+    wrap.classList.add("open");document.body.style.overflow="hidden";open=true;z=Z0+3;tz=ST[0].z+5.6;yaw=tyaw=pit=tpit=0;cur=-1;resize();
+    document.getElementById("thint").style.opacity=1;setTimeout(function(){document.getElementById("thint").style.opacity=0},7000);
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);document.getElementById("tnext").focus();
+  }
+  function closeTour(){hideVid();open=false;cancelAnimationFrame(raf);wrap.classList.remove("open");document.body.style.overflow="";if(AC)AC.suspend();tip.hidden=true;btn.focus();}
+  var tvid=document.getElementById("tvid"),tvideo=document.getElementById("tvideo");
+  function showVid(){tvid.classList.add("show");if(AC)AC.suspend();try{tvideo.play();}catch(e){}}
+  function hideVid(){tvid.classList.remove("show");try{tvideo.pause();}catch(e){} if(AC&&open)AC.resume();}
+  document.getElementById("tact").addEventListener("click",showVid);
+  document.getElementById("tendvid").addEventListener("click",showVid);
+  document.getElementById("tvclose").addEventListener("click",hideVid);
+  btn.addEventListener("click",openTour);btn2.addEventListener("click",openTour);
+  document.getElementById("texit").addEventListener("click",closeTour);
+  document.getElementById("tread").addEventListener("click",function(){closeTour();var e=document.getElementById("nafaa");if(e)e.scrollIntoView();});
+  document.getElementById("tcontact").addEventListener("click",function(){closeTour();var e=document.getElementById("tawasul");if(e)e.scrollIntoView();});
+  document.getElementById("tagain").addEventListener("click",function(){z=Z0+3;goStation(0);});
+  document.getElementById("tnext").addEventListener("click",function(){var i=curStation();if(tz>ST[i].z+6.2){goStation(i);}else if(i>=N-1){tz=ZEND;}else goStation(i+1);});
+  document.getElementById("tprev").addEventListener("click",function(){goStation(curStation()-1);});
+
+  /* ---------- التحكم ---------- */
+  cv.addEventListener("wheel",function(e){e.preventDefault();tz-=e.deltaY*.012;},{passive:false});
+  var drag=null;
+  cv.addEventListener("pointerdown",function(e){drag={x:e.clientX,y:e.clientY,t:e.pointerType};cv.setPointerCapture(e.pointerId);tip.hidden=true;});
+  cv.addEventListener("pointermove",function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+    if(!gyro)tyaw=Math.max(-.95,Math.min(.95,tyaw+dx*.004));
+    if(drag.t==="mouse")tpit=Math.max(-.4,Math.min(.4,tpit+dy*.003)); else tz-=(-dy)*.03;});
+  ["pointerup","pointercancel"].forEach(function(n){cv.addEventListener(n,function(){drag=null;});});
+  addEventListener("keydown",function(e){if(!open)return;
+    if(e.key==="Escape"){if(tvid.classList.contains("show"))hideVid();else closeTour();} else if(e.key==="ArrowUp"){tz-=1.4;e.preventDefault();} else if(e.key==="ArrowDown"){tz+=1.4;e.preventDefault();}
+    else if(e.key==="ArrowLeft"){tyaw=Math.min(.95,tyaw+.18);} else if(e.key==="ArrowRight"){tyaw=Math.max(-.95,tyaw-.18);}});
+  addEventListener("resize",resize);
+})();
+</script>
+</body>
+</html>
