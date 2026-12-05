@@ -1,12 +1,12 @@
-maintenance: true
+maintenance: false
 maintenance_badge: نعمل على التطوير
 maintenance_title: تحت الإنشاء
 maintenance_text: >-
   نبني منصة تضع تقنيات البناء الرقمي والواقع الافتراضي والدرون وإنترنت الأشياء
   في يد أبناء المجتمع. نعود قريباً.
 preview_key: sifdim-preview-2026
-legal_name: مؤسسة سيفديم للحلول المبتكرة
-legal_name_en: Sifdim Establishment for Innovative Solutions
+legal_name: منظومة سيفديم للحلول المبتكرة
+legal_name_en: Sifdim ecosystem For Innovative Solutions
 cr_number: "7055495134"
 address: عسير، المملكة العربية السعودية
 manager_name: سعيد بن أحمد آل جهاش
