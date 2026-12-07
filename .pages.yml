@@ -613,6 +613,97 @@ content:
         type: image
         options:
           media: images
+  - name: partners_program
+    label: برنامج شركاء الابتكار
+    type: file
+    path: _data/partners_program.yml
+    format: yaml
+    fields:
+      - name: seo_title
+        label: عنوان الصفحة في محركات البحث
+        type: string
+      - name: seo_description
+        label: وصف الصفحة في محركات البحث
+        type: text
+      - name: badge
+        label: شارة أعلى الصفحة
+        type: string
+      - name: title
+        label: العنوان
+        type: string
+      - name: intro
+        label: المقدمة
+        type: text
+      - name: gets_title
+        label: عنوان «ماذا تحصل»
+        type: string
+      - name: gets
+        label: ما يحصل عليه المزارع
+        type: string
+        list: true
+      - name: gives_title
+        label: عنوان «ماذا تقدّم»
+        type: string
+      - name: gives
+        label: ما يقدّمه المزارع
+        type: string
+        list: true
+      - name: own_title
+        label: عنوان الملكية
+        type: string
+      - name: own
+        label: ملخص الملكية
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: label
+            label: العنوان
+            type: string
+          - name: text
+            label: النص
+            type: text
+      - name: costs_title
+        label: عنوان التكاليف
+        type: string
+      - name: costs_lead
+        label: سطر قبل قائمة التكاليف
+        type: string
+      - name: costs
+        label: التكاليف التي يتحمّلها المزارع
+        type: string
+        list: true
+      - name: term_title
+        label: عنوان المدة والإنهاء
+        type: string
+      - name: term
+        label: بنود المدة والإنهاء
+        type: string
+        list: true
+      - name: join_title
+        label: عنوان قسم الانضمام
+        type: string
+      - name: join_text
+        label: نص قسم الانضمام
+        type: string
+      - name: join_button
+        label: نص زر واتساب
+        type: string
+      - name: join_message
+        label: رسالة واتساب الجاهزة
+        type: text
+      - name: whatsapp
+        label: رقم واتساب (اختياري)
+        type: string
+        description: بالصيغة الدولية بلا + مثل 966510072172. اتركه فارغاً لاستخدام رقم سيفديم العام.
+      - name: terms_note
+        label: سطر الاتفاقية المكتوبة
+        type: text
+      - name: footer_line
+        label: سطر أسفل الصفحة
+        type: string
   - name: docs
     label: الوثائق (السياسات والأدلة)
     type: collection

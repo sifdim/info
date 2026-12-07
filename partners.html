@@ -1,0 +1,152 @@
+---
+# صفحة «برنامج شركاء الابتكار» للمزارعين: sifdim.sa/partners
+# ملخص عام فقط، والاتفاقية الكاملة لا تُنشر. كل النصوص في _data/partners_program.yml وتُعدَّل من Pages CMS.
+layout: null
+permalink: /partners/
+---
+{%- assign s = site.data.settings -%}
+{%- assign P = site.data.partners_program -%}
+{%- assign c = site.data.contact -%}
+{%- assign wa = P.whatsapp | default: s.whatsapp_intl | default: s.whatsapp | default: c.whatsapp_intl | default: '966510072172' | remove: '+' | remove: ' ' | remove: '-' -%}
+{%- assign wa_first = wa | slice: 0 -%}
+{%- if wa_first == '0' -%}{%- assign wa = wa | remove_first: '0' | prepend: '966' -%}{%- endif -%}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display='none'}}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ P.seo_title | default: P.title }}</title>
+  <meta name="description" content="{{ P.seo_description | strip_newlines | escape }}">
+  <meta name="theme-color" content="#0b1426">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="سيفديم">
+  <meta property="og:title" content="{{ P.title | escape }}">
+  <meta property="og:description" content="{{ P.seo_description | strip_newlines | escape }}">
+  {%- if s.og_image %}
+  <meta property="og:image" content="{{ s.og_image | absolute_url }}">
+  {%- endif %}
+  <link rel="icon" type="image/png" href="{{ s.favicon | default: '/assets/img/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/IBMPlexSansArabic-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/IBMPlexSansArabic-Bold.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/brand.css' | relative_url }}">
+  {%- if s.umami_website_id != blank %}
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ s.umami_website_id }}"></script>
+  {%- endif %}
+  <style>
+    :root{--navy:#0b1426;--navy2:#121e36;--line:#22304d;--gold:#d2a64e;--goldL:#e6c27c;--ivory:#f3e6c8;--txt:#d9dde6;--mute:#9aa3b5}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--navy)}
+    body{min-height:100vh;background:var(--navy);color:var(--txt);font:400 16px/1.8 var(--font);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:620px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    header a{display:block}
+    header img{height:34px;width:auto;display:block}
+    .badge{display:inline-block;padding:3px 12px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:12.5px;font-weight:600}
+    .hero{margin-top:26px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+    h1{margin-top:12px;font-size:clamp(28px,8vw,40px);line-height:1.25;font-weight:700;color:#fff}
+    h1::after{content:"";display:block;width:56px;height:3px;margin-top:14px;border-radius:2px;background:var(--gold)}
+    .lead{margin-top:14px;font-size:16px;line-height:1.9;color:var(--txt);text-wrap:pretty}
+    .hero .cta{margin-top:20px}
+    section{margin-top:26px}
+    h2{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.4;font-weight:700;color:var(--ivory)}
+    h2::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+    .sub{margin-top:6px;font-size:14.5px;color:var(--mute)}
+    ul.list{margin-top:12px;list-style:none;display:grid;gap:8px}
+    ul.list li{position:relative;padding:11px 40px 11px 14px;border-radius:12px;background:var(--navy2);border:1px solid var(--line);font-size:15px;line-height:1.7}
+    ul.list li::before{content:"";position:absolute;inset-inline-start:14px;top:17px;width:14px;height:8px;border:solid var(--gold);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+    ul.chips{margin-top:12px;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+    ul.chips li{padding:6px 14px;border-radius:999px;background:var(--navy2);border:1px solid var(--line);font-size:14.5px}
+    .own{margin-top:12px;display:grid;gap:10px}
+    .own div{padding:14px 16px;border-radius:14px;background:var(--navy2);border:1px solid var(--line);border-inline-start:3px solid var(--gold)}
+    .own b{display:block;font-size:16px;color:#fff}
+    .own p{margin-top:4px;font-size:14.5px;line-height:1.8;color:var(--txt)}
+    ol.term{margin-top:12px;list-style:none;counter-reset:t;display:grid;gap:10px}
+    ol.term li{counter-increment:t;display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.7}
+    ol.term li::before{content:counter(t);flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--navy2);border:1px solid var(--line);color:var(--gold);font-weight:700;font-size:14px}
+    .join{margin-top:30px;padding:20px 18px;border-radius:18px;background:linear-gradient(160deg,#16244a,var(--navy2));border:1px solid var(--line);text-align:center}
+    .join h2{justify-content:center}
+    .join h2::before{display:none}
+    .join p{margin-top:6px;font-size:15px;color:var(--txt)}
+    .cta{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;margin-top:16px;border-radius:14px;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 14px 30px -14px rgba(210,166,78,.7)}
+    .cta:hover{background:var(--goldL)}
+    .cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .cta svg{width:22px;height:22px}
+    .terms{margin-top:14px;font-size:13px;line-height:1.8;color:var(--mute)}
+    footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:#7a849a;text-align:center}
+    footer a{color:inherit}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="{{ '/' | relative_url }}"><img src="{{ s.logo | default: '/assets/img/logo-on-dark.png' | relative_url }}" alt="سيفديم" height="34"></a>
+    {%- if P.badge != blank %}<span class="badge">{{ P.badge }}</span>{% endif %}
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>{{ P.title }}</h1>
+      <p class="lead">{{ P.intro }}</p>
+    </div>
+
+    {%- if P.gets.size > 0 %}
+    <section>
+      <h2>{{ P.gets_title }}</h2>
+      <ul class="list">{% for i in P.gets %}<li>{{ i }}</li>{% endfor %}</ul>
+    </section>
+    {%- endif %}
+
+    {%- if P.gives.size > 0 %}
+    <section>
+      <h2>{{ P.gives_title }}</h2>
+      <ul class="list">{% for i in P.gives %}<li>{{ i }}</li>{% endfor %}</ul>
+    </section>
+    {%- endif %}
+
+    {%- if P.own.size > 0 %}
+    <section>
+      <h2>{{ P.own_title }}</h2>
+      <div class="own">{% for o in P.own %}<div><b>{{ o.label }}</b><p>{{ o.text }}</p></div>{% endfor %}</div>
+    </section>
+    {%- endif %}
+
+    {%- if P.costs.size > 0 %}
+    <section>
+      <h2>{{ P.costs_title }}</h2>
+      {%- if P.costs_lead != blank %}<p class="sub">{{ P.costs_lead }}</p>{% endif %}
+      <ul class="chips">{% for i in P.costs %}<li>{{ i }}</li>{% endfor %}</ul>
+    </section>
+    {%- endif %}
+
+    {%- if P.term.size > 0 %}
+    <section>
+      <h2>{{ P.term_title }}</h2>
+      <ol class="term">{% for i in P.term %}<li>{{ i }}</li>{% endfor %}</ol>
+    </section>
+    {%- endif %}
+
+    <div class="join">
+      <h2>{{ P.join_title }}</h2>
+      {%- if P.join_text != blank %}<p>{{ P.join_text }}</p>{% endif %}
+      <a class="cta" id="join" href="https://wa.me/{{ wa }}?text={{ P.join_message | url_encode }}" target="_blank" rel="noopener">
+        {% include id-icon.html n="whatsapp" %}
+        <span>{{ P.join_button | default: 'انضم عبر واتساب' }}</span>
+      </a>
+      {%- if P.terms_note != blank %}<p class="terms">{{ P.terms_note }}</p>{% endif %}
+    </div>
+  </main>
+
+  <footer>{{ P.footer_line | default: s.legal_name }}</footer>
+</div>
+<script>
+document.getElementById('join').addEventListener('click', function () {
+  try { if (window.umami) window.umami.track('partners-join'); } catch (e) {}
+});
+</script>
+</body>
+</html>
