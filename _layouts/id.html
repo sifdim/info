@@ -1,0 +1,156 @@
+{%- comment -%}
+  صفحة الهوية الرقمية: sifdim.sa/id/رمز-الهوية/
+  كل ما فيها من لوحة التحكم: بيانات الشخص من «الفريق والهويات»، والشعارات والألوان والنصوص المشتركة من «إعدادات الهويات».
+  الجهة (سيفديم أو بِكسلة) تحدد الألوان والشعار. لا يشملها وضع «تحت الإنشاء».
+{%- endcomment -%}
+{%- assign C = site.data.id_card -%}
+{%- assign m = page -%}
+{%- assign code = m.code | default: page.slug | upcase -%}
+{%- if m.brand == 'bixala' -%}
+  {%- assign accent = C.bixala_accent | default: '#eb4a36' -%}{%- assign bg = C.bixala_background | default: '#0d0d0d' -%}{%- assign on_accent = C.bixala_on_accent | default: '#ffffff' -%}{%- assign rgb = C.bixala_accent_rgb | default: '235,74,54' -%}
+{%- else -%}
+  {%- assign accent = C.sifdim_accent | default: '#d2a64e' -%}{%- assign bg = C.sifdim_background | default: '#0b1426' -%}{%- assign on_accent = C.sifdim_on_accent | default: '#0b1426' -%}{%- assign rgb = C.sifdim_accent_rgb | default: '210,166,78' -%}
+{%- endif -%}
+
+{%- comment -%} الأرقام: تُكتب 05xxxxxxxx أو +966 وتتحول لصيغة دولية {%- endcomment -%}
+{%- assign ph = m.phone | append: '' | remove: ' ' | remove: '+' | remove: '-' -%}
+{%- assign p2 = ph | slice: 0, 2 -%}
+{%- if p2 == '00' -%}{%- assign ph = ph | slice: 2, 30 -%}{%- elsif p2 == '05' -%}{%- assign r = ph | slice: 1, 30 -%}{%- assign ph = '966' | append: r -%}{%- endif -%}
+{%- assign wa = m.whatsapp | default: m.phone | append: '' | remove: ' ' | remove: '+' | remove: '-' -%}
+{%- assign w2 = wa | slice: 0, 2 -%}
+{%- if w2 == '00' -%}{%- assign wa = wa | slice: 2, 30 -%}{%- elsif w2 == '05' -%}{%- assign r = wa | slice: 1, 30 -%}{%- assign wa = '966' | append: r -%}{%- endif -%}
+{%- if m.show_whatsapp == false -%}{%- assign wa = '' -%}{%- endif -%}
+{%- assign initial = m.name | slice: 0, 1 -%}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if m.noindex != false %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="{{ bg }}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display='none'}}</script>
+<title>{{ m.name }} · {% if m.brand == 'bixala' %}{{ C.bixala_name | default: 'بِكسلة' }}{% else %}{{ C.sifdim_name | default: 'سيفديم' }}{% endif %}</title>
+<meta property="og:title" content="{{ m.name | escape }}"><meta property="og:description" content="{{ m.role | escape }}{% if m.brand == 'bixala' %}، {{ C.bixala_name }}{% endif %}، {{ C.legal_line }}">
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("{{ '/assets/fonts/IBMPlexSansArabic-Regular.woff2' | relative_url }}") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("{{ '/assets/fonts/IBMPlexSansArabic-Medium.woff2' | relative_url }}") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("{{ '/assets/fonts/IBMPlexSansArabic-Bold.woff2' | relative_url }}") format("woff2");font-weight:700;font-display:swap}
+:root{--a:{{ accent }};--a-rgb:{{ rgb }};--bg:{{ bg }};--on-a:{{ on_accent }}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#ffffff;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;display:flex;justify-content:center;padding:26px 18px 36px;background:radial-gradient(120% 55% at 50% 0%,rgba(var(--a-rgb),0.2) 0%,rgba(var(--a-rgb),0) 70%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%3E%3Cg%20fill%3D%22%23{{ accent | remove: '#' }}%22%20fill-opacity%3D%22.07%22%3E%3Cpath%20d%3D%22M20%2012l7%207-7%207-7-7z%22%2F%3E%3Cpath%20d%3D%22M84%2046l4%204-4%204-4-4z%22%2F%3E%3Cpath%20d%3D%22M46%2088l5%205-5%205-5-5z%22%2F%3E%3Cpath%20d%3D%22M104%20104l3%203-3%203-3-3z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),var(--bg);background-color:var(--bg)}
+main{width:100%;max-width:430px;text-align:center}
+.top{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:26px;direction:rtl}.top a{display:flex}.top .sf{height:{% if m.brand == 'bixala' %}24{% else %}34{% endif %}px}.top .pj{height:40px;max-width:170px;object-fit:contain}.top i{width:1.5px;height:34px;background:rgba(var(--a-rgb),0.75)}
+.fr{position:relative;display:inline-block;padding:11px}.fr i{position:absolute;width:24px;height:24px;border:2.5px solid var(--a)}.fr i:nth-child(1){top:0;right:0;border-left:0;border-bottom:0}.fr i:nth-child(2){top:0;left:0;border-right:0;border-bottom:0}.fr i:nth-child(3){bottom:0;right:0;border-left:0;border-top:0}.fr i:nth-child(4){bottom:0;left:0;border-right:0;border-top:0}
+.ph,.in{display:block;width:140px;height:175px;border-radius:16px}.ph{object-fit:cover}.in{display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;color:var(--a);background:rgba(255,255,255,.07)}
+h1{font-size:27px;margin:16px 0 0;line-height:1.4}.en{color:#e6e1d6;font-size:16px;direction:ltr}.role{color:var(--a);font-weight:500;font-size:18px;margin-top:10px}.role2{color:#e6e1d6;font-size:14.5px;direction:ltr}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:4px 16px;border-radius:999px;color:#101826;font-size:14.5px;font-weight:500}.tag b{font-weight:500;direction:ltr;padding-right:8px;border-right:1px solid rgba(16,24,38,.4)}
+.fl{display:inline-flex;gap:7px;align-items:center;padding:4px 14px;border-radius:999px;border:1px solid rgba(var(--a-rgb),.55);color:#ffffff;font-size:14px;font-weight:500;text-decoration:none}.fl svg{color:var(--a)}
+.bio{margin:18px auto 0;max-width:40ch;color:#e6e1d6;font-size:15.5px;line-height:1.85}
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.b{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 10px;border-radius:13px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.045);color:#ffffff;text-decoration:none;font-size:16px;font-weight:500}.b svg{flex:none;color:var(--a)}
+.b.g{grid-column:1/-1;background:var(--a);border-color:var(--a);color:var(--on-a);font-size:17px;padding:14px}.b.g svg{color:var(--on-a)}.b.w{grid-column:1/-1}
+.b:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.v{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:9px;color:#e6e1d6;font-size:15px;direction:ltr}.v svg{color:var(--a)}.bs+.v{margin-top:18px}
+.sec{margin-top:26px;text-align:right}.sec h2{margin:0 0 10px;font-size:14px;font-weight:500;color:#a4abba}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.045);font-size:14.5px}
+.lic{padding:16px;border-radius:13px;border:1px solid rgba(var(--a-rgb),0.45);background:rgba(var(--a-rgb),0.07)}
+.lic-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}.lic-h svg{color:var(--a);flex:none}.lic-h b{display:block;font-weight:500}.lic-h small{display:block;color:#a4abba;font-size:12.5px;line-height:1.6}
+.lic dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:14.5px}.lic dt{color:#a4abba}.lic dd{margin:0}.lic .n{direction:ltr;text-align:right;letter-spacing:.03em}
+.st{display:inline-block;margin-inline-start:8px;padding:0 9px;border-radius:999px;font-size:12px;background:rgba(var(--a-rgb),.18);color:#ffffff}.st.off{background:rgba(235,74,54,.25)}
+.lic .b{margin-top:14px;width:100%}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mate{display:flex;align-items:center;gap:10px;padding:9px;border-radius:13px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.045);color:#ffffff;text-decoration:none;text-align:right}
+.mate img,.mate u{width:38px;height:46px;flex:none;border-radius:8px;object-fit:cover;text-decoration:none;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07);color:var(--a);font-weight:700}
+.mate span{font-size:13.5px;line-height:1.45}.mate small{display:block;color:#a4abba;font-size:12px}
+.pjc{display:block;margin-top:24px;padding:13px 16px;border-radius:13px;border:1px solid rgba(var(--a-rgb),0.45);background:rgba(var(--a-rgb),0.09);color:#ffffff;text-decoration:none;font-size:14.5px;line-height:1.8}.pjc b{display:block;font-size:17px;color:var(--a)}
+footer{margin-top:28px;padding-top:20px;border-top:1px solid rgba(var(--a-rgb),0.4);color:#e6e1d6;font-size:14.5px;line-height:1.8}footer .sen{display:block;direction:ltr;font-size:13px;color:#a4abba}
+.soc{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px;direction:ltr}.soc a{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.045);color:#ffffff}
+.site{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#ffffff;text-decoration:none;direction:ltr;font-size:15.5px;font-weight:500}.site svg{color:var(--a)}
+.idc{display:inline-flex;align-items:center;gap:9px;margin-top:16px;padding:5px 14px;border-radius:9px;border:1px dashed rgba(var(--a-rgb),0.6);color:#a4abba;font-size:13px;direction:ltr;letter-spacing:.04em}.idc b{color:#ffffff;font-weight:500}.idc u{text-decoration:none;width:7px;height:7px;background:var(--a);transform:rotate(45deg)}
+.legal{color:#e6e1d6;font-size:13.5px}
+</style></head>
+<body><main>
+<div class="top">
+  {%- if C.sifdim_logo != blank %}<a href="{{ C.site_url | default: 'https://sifdim.sa' }}"><img class="sf" alt="Sifdim" src="{{ C.sifdim_logo | relative_url }}"></a>{% endif %}
+  {%- if m.brand == 'bixala' and C.bixala_logo != blank %}<i></i><img class="pj" alt="Bixala" src="{{ C.bixala_logo | relative_url }}">{% endif %}
+</div>
+<span class="fr"><i></i><i></i><i></i><i></i>{% if m.photo != blank %}<img class="ph" alt="{{ m.name | escape }}" src="{{ m.photo | relative_url }}">{% else %}<span class="in" aria-hidden="true">{{ initial }}</span>{% endif %}</span>
+<h1>{{ m.name }}</h1>
+{%- if m.name_en != blank %}<div class="en">{{ m.name_en }}</div>{% endif %}
+{%- if m.role != blank %}<div class="role">{{ m.role }}</div>{% endif %}
+{%- if m.role_en != blank %}<div class="role2">{{ m.role_en }}</div>{% endif %}
+<div class="tags">
+  {%- if m.tag != blank %}<span class="tag" style="background:{{ m.tag_color | default: '#d2a64e' }}">{{ m.tag }}{% if m.tag_en != blank %}<b>{{ m.tag_en }}</b>{% endif %}</span>{% endif %}
+  {%- if m.freelance %}<a class="fl" href="#license"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l3 2.5 3.8-.3.6 3.8L22 10.8l-1.8 3.4.4 3.8-3.7 1-2 3.3-3-1.6-3.6 1.4-1.7-3.5-3.7-1.1.5-3.8L2 10.4 4.8 7.9l.5-3.8 3.8.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ C.freelance_badge | default: 'ممارس عمل حر مرخّص' }}</a>{% endif %}
+</div>
+{%- if m.bio != blank %}<p class="bio">{{ m.bio }}</p>{% endif %}
+
+<div class="bs">
+  {%- if m.save_contact != false %}<a class="b g" href="#" id="vcard" download="{{ m.name_en | default: code | replace: ' ', '-' }}.vcf">{% include id-icon.html n="vcard" %}<span>{{ C.save_label | default: 'احفظ جهة الاتصال' }}</span></a>{% endif %}
+  {%- if wa != blank %}<a class="b " href="https://wa.me/{{ wa }}">{% include id-icon.html n="whatsapp" %}<span>واتساب</span></a>{% endif %}
+  {%- if ph != blank %}<a class="b " href="tel:+{{ ph }}">{% include id-icon.html n="phone" %}<span>اتصال</span></a>{% endif %}
+  {%- if m.email != blank %}<a class="b " href="mailto:{{ m.email }}">{% include id-icon.html n="email" %}<span>بريد إلكتروني</span></a>{% endif %}
+  {%- if m.linkedin != blank %}<a class="b " href="{{ m.linkedin }}" rel="noopener" data-li>{% include id-icon.html n="linkedin" %}<span>{{ C.linkedin_label | default: 'الملف المهني' }}</span></a>{% endif %}
+  {%- for l in m.links %}{% if l.url != blank %}<a class="b " href="{{ l.url }}" rel="noopener">{% include id-icon.html n="site" %}<span>{{ l.label | default: 'رابط' }}</span></a>{% endif %}{% endfor %}
+</div>
+{%- if ph != blank and m.show_numbers != false %}<div class="v">{% include id-icon.html n="v_phone" %}{{ m.phone }}</div>{% endif %}
+{%- if m.email != blank and m.show_numbers != false %}<div class="v">{% include id-icon.html n="v_email" %}{{ m.email }}</div>{% endif %}
+
+{%- if m.projects.size > 0 %}
+<section class="sec"><h2>{{ C.projects_title | default: 'يعمل على' }}</h2><div class="chips">{% for p in m.projects %}{% if p != blank %}<span>{{ p }}</span>{% endif %}{% endfor %}</div></section>
+{%- endif %}
+
+{%- if m.freelance %}
+{%- assign today = site.time | date: '%Y-%m-%d' -%}
+{%- assign exp = '' -%}{%- if m.license_expiry != blank -%}{%- assign exp = m.license_expiry | date: '%Y-%m-%d' -%}{%- endif -%}
+<section class="sec" id="license"><h2>{{ C.license_title | default: 'وثيقة العمل الحر' }}</h2>
+  <div class="lic">
+    <div class="lic-h"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M7 9h6M7 13h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="16.5" cy="14" r="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span><b>{{ C.freelance_badge | default: 'ممارس عمل حر مرخّص' }}</b><small>{{ C.license_issuer }}</small></span></div>
+    {%- if m.license_field != blank or m.license_number != blank or exp != '' %}
+    <dl>
+      {%- if m.license_field != blank %}<dt>التخصص</dt><dd>{{ m.license_field }}</dd>{% endif %}
+      {%- if m.license_number != blank %}<dt>رقم الوثيقة</dt><dd class="n">{{ m.license_number }}</dd>{% endif %}
+      {%- if exp != '' %}<dt>تنتهي في</dt><dd><span class="n" dir="ltr">{{ exp }}</span>{% if exp < today %}<span class="st off">منتهية</span>{% else %}<span class="st">سارية</span>{% endif %}</dd>{% endif %}
+    </dl>
+    {%- endif %}
+    {%- if m.license_file != blank %}<a class="b" href="{{ m.license_file | relative_url }}" target="_blank" rel="noopener">{% include id-icon.html n="site" %}<span>{{ C.license_button | default: 'عرض الوثيقة' }}</span></a>{% endif %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if m.brand == 'bixala' and C.product_line != blank %}
+<a class="pjc" href="{{ C.site_url | default: 'https://sifdim.sa' }}"><b>{{ C.bixala_name | default: 'بِكسلة' }} · <span dir="ltr">{{ C.bixala_name_en | default: 'Bixala' }}</span></b>{{ C.product_line }}</a>
+{%- endif %}
+
+{%- if C.show_team != false and m.show_team != false %}
+{%- assign mates = site.team | sort: 'order' -%}
+{%- if mates.size > 1 %}
+<section class="sec"><h2>{{ C.team_title | default: 'الفريق' }}</h2><div class="team">
+  {%- for t in mates %}{% if t.url != m.url and t.published != false %}
+  <a class="mate" href="{{ t.url | relative_url }}">{% if t.photo != blank %}<img src="{{ t.photo | relative_url }}" alt="" loading="lazy">{% else %}<u>{{ t.name | slice: 0, 1 }}</u>{% endif %}<span>{{ t.name }}<small>{{ t.role }}</small></span></a>
+  {%- endif %}{% endfor %}
+</div></section>
+{%- endif %}
+{%- endif %}
+
+<footer>{{ C.motto }}{% if C.motto_en != blank %}<span class="sen">{{ C.motto_en }}</span>{% endif %}
+  {%- if C.socials.size > 0 %}<div class="soc">{% for s in C.socials %}{% if s.url != blank %}{% capture sn %}s_{{ s.kind }}{% endcapture %}<a href="{{ s.url }}" aria-label="{{ s.kind }}" title="{{ s.kind }}" rel="noopener">{% include id-icon.html n=sn %}</a>{% endif %}{% endfor %}</div>{% endif %}
+  <a class="site" href="{{ C.site_url | default: 'https://sifdim.sa' }}">{% include id-icon.html n="site" %}<span>{{ C.site_label | default: 'sifdim.sa' }}</span></a><br><span class="idc"><u></u><b>{{ code }}</b>{% if m.expiry != blank %}<span>{{ m.expiry }}</span>{% endif %}</span>
+  {%- if m.brand != 'bixala' and C.legal_line != blank %}<br><a class="legal" href="{{ C.site_url | default: 'https://sifdim.sa' }}">{{ C.legal_line }}</a>{% endif %}
+</footer>
+</main>
+<script>
+(function(){
+  // جهة الاتصال تُبنى عند فتح الصفحة من بيانات اللوحة
+  var D={n:{{ m.name | jsonify }},org:{{ C.vcard_org | default: 'سيفديم للحلول المبتكرة | Sifdim Ecosystem' | jsonify }},t:{{ m.role | default: '' | jsonify }},p:{% if ph != blank %}"+{{ ph }}"{% else %}""{% endif %},e:{{ m.email | default: '' | jsonify }}};
+  var a=document.getElementById('vcard');
+  if(a){var L=['BEGIN:VCARD','VERSION:3.0','N;CHARSET=UTF-8:'+D.n+';;;;','FN;CHARSET=UTF-8:'+D.n];
+    if(D.org)L.push('ORG;CHARSET=UTF-8:'+D.org); if(D.t)L.push('TITLE;CHARSET=UTF-8:'+D.t);
+    if(D.p)L.push('TEL;TYPE=CELL:'+D.p); if(D.e)L.push('EMAIL:'+D.e);
+    L.push('URL:'+location.origin+location.pathname,'END:VCARD');
+    a.href='data:text/vcard;charset=utf-8,'+encodeURIComponent(L.join('\r\n'));}
+  var li=document.querySelector('a[data-li]');
+  if(li&&/Android/i.test(navigator.userAgent)){var u=li.href;li.href='intent://'+u.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.linkedin.android;S.browser_fallback_url='+encodeURIComponent(u)+';end';}
+})();
+</script>
+</body></html>

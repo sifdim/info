@@ -14,7 +14,7 @@ media:
       - svg
       - gif
   - name: team_photos
-    label: صور فريق بِكسلة
+    label: صور الفريق (الهويات)
     input: assets/img/team
     output: /assets/img/team
     extensions:
@@ -23,7 +23,7 @@ media:
       - jpeg
       - webp
   - name: team_licenses
-    label: وثائق العمل الحر لفريق بِكسلة
+    label: وثائق العمل الحر للفريق
     input: assets/files/team
     output: /assets/files/team
     extensions:
@@ -162,16 +162,17 @@ content:
         label: رابط لوحة التحكم
         type: string
   - name: team
-    label: فريق بِكسلة (صفحات بطاقات NFC)
+    label: الفريق والهويات الرقمية
     type: collection
     path: _team
     format: yaml-frontmatter
-    filename: '{fields.slug}.md'
+    filename: '{fields.code}.md'
     view:
       fields:
         - name
+        - code
+        - brand
         - role
-        - slug
         - published
       primary: name
       sort:
@@ -181,123 +182,137 @@ content:
         sort: order
         order: asc
     fields:
-      - name: name
-        label: الاسم بالعربي
+      - name: code
+        label: رمز الهوية (رابط الصفحة)
         type: string
         required: true
-      - name: slug
-        label: رابط الصفحة
-        type: string
-        required: true
-        description: حروف إنجليزية صغيرة وأرقام وشرطات فقط. الصفحة تكون على sifdim.sa/الرابط، وهو المكتوب على بطاقة NFC، فلا تغيّره بعد كتابة البطاقة.
+        description: بحروف صغيرة مثل sf26-t004-5. الصفحة تكون على sifdim.sa/id/الرمز/ ويظهر الرمز بحروف كبيرة أسفلها. لا تغيّره بعد طباعة البطاقة.
         pattern:
           regex: ^[a-z0-9-]+$
-          message: حروف إنجليزية صغيرة وأرقام وشرطات فقط، بدون مسافات.
+          message: حروف إنجليزية صغيرة وأرقام وشرطات فقط.
+      - name: brand
+        label: الجهة
+        type: select
+        description: تحدد الألوان والشعار. بِكسلة = أحمر وأسود مع شعار بِكسلة، سيفديم = ذهبي وكحلي.
+        options:
+          values:
+            - name: sifdim
+              label: سيفديم
+            - name: bixala
+              label: بِكسلة
+        default: bixala
+      - name: name
+        label: الاسم الكامل
+        type: string
+        required: true
       - name: name_en
-        label: الاسم بالإنجليزي (اختياري)
+        label: الاسم بالإنجليزي
         type: string
       - name: role
-        label: الدور في الفريق
+        label: المسمى
         type: string
-      - name: org
-        label: الجهة (تظهر بجانب الدور وفي جهة الاتصال)
+      - name: role_en
+        label: المسمى بالإنجليزي
         type: string
-        default: بِكسلة
+      - name: tag
+        label: الشارة (مثل فريق، إدارة)
+        type: string
+      - name: tag_en
+        label: الشارة بالإنجليزي
+        type: string
+      - name: tag_color
+        label: لون الشارة
+        type: string
+        description: 'رمز لون، مثل #d2a64e للفريق أو #f08a7a للإدارة.'
       - name: photo
         label: الصورة الشخصية
         type: image
-        description: صورة مربعة أو قريبة من المربع. إذا تركتها فارغة يظهر أول حرف من الاسم.
+        description: صورة طولية بنسبة 4:5 تقريباً (مثل 480×600). إذا تركتها فارغة يظهر أول حرف من الاسم.
         options:
           media: team_photos
-      - name: bio
-        label: نبذة قصيرة
-        type: text
-      - name: projects
-        label: يعمل على (كل سطر بند)
-        type: string
-        list: true
-      - name: whatsapp
-        label: رقم الواتساب
-        type: string
-        description: مثل 0512345678. اتركه فارغاً لإخفاء زر واتساب.
       - name: phone
-        label: رقم الاتصال
+        label: رقم الجوال
         type: string
-        description: اتركه فارغاً لإخفاء زر الاتصال.
+        description: مثل 0512345678. يُستعمل للاتصال وللواتساب ولجهة الاتصال.
+      - name: whatsapp
+        label: رقم واتساب مختلف (اختياري)
+        type: string
+        description: اتركه فارغاً إذا كان الواتساب على رقم الجوال نفسه.
       - name: email
         label: البريد الإلكتروني
         type: string
+      - name: linkedin
+        label: رابط لينكدإن
+        type: string
       - name: links
-        label: روابط التواصل والحسابات
+        label: روابط إضافية (أزرار)
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: '{kind} · {url}'
+            summary: '{label}'
         fields:
-          - name: kind
-            label: النوع
-            type: select
-            options:
-              values:
-                - name: linkedin
-                  label: لينكدإن
-                - name: x
-                  label: إكس (تويتر)
-                - name: instagram
-                  label: إنستقرام
-                - name: snapchat
-                  label: سناب شات
-                - name: tiktok
-                  label: تيك توك
-                - name: youtube
-                  label: يوتيوب
-                - name: github
-                  label: GitHub
-                - name: behance
-                  label: Behance
-                - name: portfolio
-                  label: معرض الأعمال
-                - name: other
-                  label: رابط آخر
-          - name: url
-            label: الرابط الكامل (يبدأ بـ https://)
-            type: string
           - name: label
-            label: نص الزر (اختياري، يُكتب تلقائياً من النوع)
+            label: نص الزر
             type: string
+          - name: url
+            label: الرابط الكامل
+            type: string
+      - name: bio
+        label: نبذة قصيرة (اختياري)
+        type: text
+      - name: projects
+        label: يعمل على (اختياري، كل سطر بند)
+        type: string
+        list: true
       - name: freelance
         label: ممارس عمل حر مرخّص
         type: boolean
-        default: true
-        description: يُظهر شارة «ممارس عمل حر مرخّص» وبطاقة الوثيقة.
+        default: false
+        description: يُظهر شارة «ممارس عمل حر مرخّص» وقسم الوثيقة.
       - name: license_field
-        label: تخصص الوثيقة (كما في وثيقة العمل الحر)
+        label: تخصص وثيقة العمل الحر
         type: string
       - name: license_number
         label: رقم وثيقة العمل الحر
         type: string
       - name: license_expiry
-        label: تاريخ انتهاء الوثيقة
+        label: تاريخ انتهاء وثيقة العمل الحر
         type: date
         default: ''
-        description: تظهر «سارية» أو «منتهية» حسب هذا التاريخ.
+        description: تظهر «سارية» أو «منتهية» حسب هذا التاريخ (تتحدث عند كل نشر للموقع).
         options:
           format: yyyy-MM-dd
       - name: license_file
-        label: نسخة الوثيقة (PDF أو صورة)
+        label: نسخة وثيقة العمل الحر (PDF أو صورة)
         type: file
         description: تُنشر للعامة ويظهر زر «عرض الوثيقة». غطِّ رقم الهوية وأي بيانات شخصية قبل الرفع.
         options:
           media: team_licenses
+      - name: expiry
+        label: صلاحية البطاقة (تظهر بجانب الرمز)
+        type: string
+        description: مثل 12/2030
       - name: save_contact
-        label: إظهار زر «حفظ جهة الاتصال»
+        label: إظهار زر «احفظ جهة الاتصال»
+        type: boolean
+        default: true
+      - name: show_whatsapp
+        label: إظهار زر واتساب
+        type: boolean
+        default: true
+      - name: show_numbers
+        label: كتابة الجوال والبريد نصاً تحت الأزرار
+        type: boolean
+        default: true
+      - name: show_team
+        label: إظهار بقية الفريق أسفل الصفحة
         type: boolean
         default: true
       - name: noindex
         label: إخفاء الصفحة عن محركات البحث
         type: boolean
-        default: false
+        default: true
       - name: order
         label: الترتيب في قائمة الفريق
         type: number
@@ -305,76 +320,119 @@ content:
         label: الصفحة منشورة
         type: boolean
         default: true
-        description: أطفئه لإيقاف الصفحة (البطاقة تفتح صفحة غير موجودة).
-  - name: pixla
-    label: إعدادات بِكسلة (تظهر في كل صفحات الفريق)
+        description: أطفئه لإيقاف الهوية (البطاقة تفتح صفحة غير موجودة).
+  - name: id_card
+    label: إعدادات الهويات الرقمية (مشتركة لكل الصفحات)
     type: file
-    path: _data/pixla.yml
+    path: _data/id_card.yml
     format: yaml
     fields:
-      - name: name
-        label: اسم المبادرة
+      - name: sifdim_name
+        label: اسم سيفديم (في عنوان الصفحة)
         type: string
-      - name: name_en
-        label: الاسم بالإنجليزي
-        type: string
-      - name: logo
-        label: الشعار (نسخة فاتحة للخلفية الداكنة)
+      - name: sifdim_logo
+        label: شعار سيفديم (نسخة فاتحة)
         type: image
         options:
           media: images
-      - name: tagline
+      - name: sifdim_accent
+        label: سيفديم - اللون الرئيسي
+        type: string
+      - name: sifdim_accent_rgb
+        label: سيفديم - اللون الرئيسي بصيغة RGB (مثل 210,166,78)
+        type: string
+      - name: sifdim_background
+        label: سيفديم - لون الخلفية
+        type: string
+      - name: sifdim_on_accent
+        label: سيفديم - لون النص فوق الزر الرئيسي
+        type: string
+      - name: bixala_name
+        label: اسم بِكسلة
+        type: string
+      - name: bixala_name_en
+        label: اسم بِكسلة بالإنجليزي
+        type: string
+      - name: bixala_logo
+        label: شعار بِكسلة (نسخة فاتحة)
+        type: image
+        options:
+          media: images
+      - name: bixala_accent
+        label: بِكسلة - اللون الرئيسي
+        type: string
+      - name: bixala_accent_rgb
+        label: بِكسلة - اللون الرئيسي بصيغة RGB (مثل 235,74,54)
+        type: string
+      - name: bixala_background
+        label: بِكسلة - لون الخلفية
+        type: string
+      - name: bixala_on_accent
+        label: بِكسلة - لون النص فوق الزر الرئيسي
+        type: string
+      - name: product_line
+        label: سطر «من منتجات» في صفحات بِكسلة
+        type: string
+      - name: legal_line
+        label: الاسم النظامي (أسفل صفحات سيفديم)
+        type: string
+      - name: vcard_org
+        label: اسم الجهة في جهة الاتصال المحفوظة
+        type: string
+      - name: motto
         label: الشعار النصي
         type: string
-      - name: about
-        label: نبذة عن بِكسلة
-        type: text
-      - name: website
-        label: رابط موقع بِكسلة
+      - name: motto_en
+        label: الشعار النصي بالإنجليزي
         type: string
-      - name: website_label
-        label: نص زر الموقع
+      - name: site_url
+        label: رابط الموقع
         type: string
-      - name: gallery
-        label: رابط المعرض الرقمي
+      - name: site_label
+        label: نص رابط الموقع
         type: string
-      - name: gallery_label
-        label: نص زر المعرض
-        type: string
-      - name: show_team
-        label: إظهار بقية الفريق أسفل كل صفحة
-        type: boolean
-      - name: team_title
-        label: عنوان قائمة الفريق
-        type: string
+      - name: socials
+        label: حسابات سيفديم (أيقونات أسفل الصفحة)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{kind}'
+        fields:
+          - name: kind
+            label: المنصة
+            type: select
+            options:
+              values:
+                - name: x
+                  label: إكس
+                - name: instagram
+                  label: إنستقرام
+                - name: facebook
+                  label: فيسبوك
+                - name: snapchat
+                  label: سناب شات
+                - name: tiktok
+                  label: تيك توك
+                - name: youtube
+                  label: يوتيوب
+          - name: url
+            label: الرابط
+            type: string
       - name: save_label
         label: نص زر حفظ جهة الاتصال
         type: string
-      - name: share_label
-        label: نص زر المشاركة
+      - name: linkedin_label
+        label: نص زر لينكدإن
         type: string
-      - name: footer
-        label: سطر التذييل
+      - name: projects_title
+        label: عنوان قسم «يعمل على»
         type: string
-      - name: parent_show
-        label: إظهار «من منتجات سيفديم»
+      - name: show_team
+        label: إظهار قائمة الفريق في الصفحات
         type: boolean
-      - name: parent_label
-        label: نص الشارة قبل الشعار
-        type: string
-      - name: parent_name
-        label: اسم الجهة الأم
-        type: string
-      - name: parent_logo
-        label: شعار الجهة الأم (نسخة فاتحة صغيرة)
-        type: image
-        options:
-          media: images
-      - name: parent_url
-        label: رابط الجهة الأم
-        type: string
-      - name: parent_footer
-        label: سطر الجهة الأم في التذييل
+      - name: team_title
+        label: عنوان قائمة الفريق
         type: string
       - name: freelance_badge
         label: نص شارة العمل الحر
@@ -387,16 +445,6 @@ content:
         type: string
       - name: license_button
         label: نص زر عرض الوثيقة
-        type: string
-      - name: red
-        label: اللون الأحمر
-        type: string
-        description: رمز اللون مثل #E94E37
-      - name: green
-        label: اللون الأخضر (الزر الرئيسي)
-        type: string
-      - name: background
-        label: لون الخلفية
         type: string
   - name: docs
     label: الوثائق (السياسات والأدلة)

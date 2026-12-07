@@ -1,0 +1,42 @@
+sifdim_name: سيفديم
+sifdim_logo: /assets/img/id/sifdim.png
+sifdim_accent: '#d2a64e'
+sifdim_accent_rgb: 210,166,78
+sifdim_background: '#0b1426'
+sifdim_on_accent: '#0b1426'
+bixala_name: بِكسلة
+bixala_name_en: Bixala
+bixala_logo: /assets/img/id/bixala.png
+bixala_accent: '#eb4a36'
+bixala_accent_rgb: 235,74,54
+bixala_background: '#0d0d0d'
+bixala_on_accent: '#ffffff'
+product_line: من منتجات منظومة سيفديم للحلول المبتكرة
+legal_line: منظومة سيفديم للحلول المبتكرة
+vcard_org: سيفديم للحلول المبتكرة | Sifdim Ecosystem
+motto: من المجتمع، وإلى المجتمع
+motto_en: By the community, for the community
+site_url: https://sifdim.sa
+site_label: sifdim.sa
+socials:
+  - kind: x
+    url: https://x.com/sifdim
+  - kind: instagram
+    url: https://www.instagram.com/sifdim.sa
+  - kind: facebook
+    url: https://www.facebook.com/sifdim.sa
+  - kind: snapchat
+    url: https://www.snapchat.com/add/sifdim.sa
+  - kind: tiktok
+    url: https://www.tiktok.com/@sifdim.sa
+  - kind: youtube
+    url: https://www.youtube.com/@sifdim
+save_label: احفظ جهة الاتصال
+linkedin_label: الملف المهني
+projects_title: يعمل على
+show_team: true
+team_title: الفريق
+freelance_badge: ممارس عمل حر مرخّص
+license_title: وثيقة العمل الحر
+license_issuer: منصة العمل الحر · وزارة الموارد البشرية والتنمية الاجتماعية
+license_button: عرض الوثيقة
