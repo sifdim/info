@@ -1,0 +1,19 @@
+{%- comment -%}
+روابط الأسعار والسياسات والسطر النظامي، للصفحات المستقلة (layout: null).
+الوثائق تأتي تلقائياً من مركز الوثائق: كل وثيقة منشورة عليها «تظهر في التذييل».
+{%- endcomment -%}
+{%- assign _s = site.data.settings -%}
+{%- assign _docs = site.docs | sort: "order" -%}
+<style>
+.legal-links{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;font-size:13.5px;line-height:1.6}
+.legal-links a{color:inherit;opacity:.9;text-decoration:none;padding-block:6px}
+.legal-links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.legal-line{margin-top:6px;font-size:12px;opacity:.8;text-align:center}
+</style>
+<nav class="legal-links" aria-label="الأسعار والسياسات">
+  <a href="{{ '/pricing/' | relative_url }}">الأسعار</a>
+  {%- for d in _docs %}{% if d.published != false and d.in_footer %}
+  <a href="{{ d.url | relative_url }}">{{ d.title }}</a>
+  {%- endif %}{% endfor %}
+</nav>
+<p class="legal-line">{{ _s.legal_name }} · السجل التجاري {{ _s.cr_number }} · {{ _s.address }}</p>

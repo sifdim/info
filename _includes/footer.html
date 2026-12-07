@@ -41,6 +41,7 @@
   {%- endif %}
   <div class="wrap foot-links">
     <a href="{{ '/docs/' | relative_url }}">{{ s.docs_title }}</a>
+    <a href="{{ '/pricing/' | relative_url }}">الأسعار</a>
     {%- for d in fdocs %}
     {%- if d.published != false and d.in_footer %}
     <a href="{{ d.url | relative_url }}">{{ d.title }}</a>
@@ -49,6 +50,7 @@
   </div>
   <div class="wrap foot-line">
     <span>{{ s.footer_line }}</span>
+    <span>السجل التجاري {{ s.cr_number }} · <a href="mailto:{{ site.data.contact.email }}">{{ site.data.contact.email }}</a></span>
     <span>{{ s.footer_motto }}</span>
   </div>
 </footer>

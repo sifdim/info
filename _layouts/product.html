@@ -141,6 +141,7 @@ footer img{height:26px;width:auto;display:block}
 
   <footer>
     <a href="{{ P.service_url | default: 'https://sifdim.sa' }}">{% if P.sifdim_logo != blank %}<img src="{{ P.sifdim_logo | relative_url }}" alt="سيفديم">{% endif %}<span>{{ P.service_line | default: 'صفحة منتج من سيفديم' }}</span></a>
+    {% include legal-links.html %}
   </footer>
 </main>
 

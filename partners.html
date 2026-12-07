@@ -141,7 +141,7 @@ permalink: /partners/
     </div>
   </main>
 
-  <footer>{{ P.footer_line | default: s.legal_name }}</footer>
+  <footer>{{ P.footer_line | default: s.legal_name }}{% include legal-links.html %}</footer>
 </div>
 <script>
 document.getElementById('join').addEventListener('click', function () {

@@ -142,7 +142,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid rgba(var(--a-rgb),0
 <script>
 (function(){
   // جهة الاتصال تُبنى عند فتح الصفحة من بيانات اللوحة
-  var D={n:{{ m.name | jsonify }},org:{{ C.vcard_org | default: 'سيفديم للحلول المبتكرة | Sifdim Ecosystem' | jsonify }},t:{{ m.role | default: '' | jsonify }},p:{% if ph != blank %}"+{{ ph }}"{% else %}""{% endif %},e:{{ m.email | default: '' | jsonify }}};
+  var D={n:{{ m.name | jsonify }},org:{{ C.vcard_org | default: 'مؤسسة سيفديم للحلول المبتكرة | Sifdim Establishment for Innovative Solutions' | jsonify }},t:{{ m.role | default: '' | jsonify }},p:{% if ph != blank %}"+{{ ph }}"{% else %}""{% endif %},e:{{ m.email | default: '' | jsonify }}};
   var a=document.getElementById('vcard');
   if(a){var L=['BEGIN:VCARD','VERSION:3.0','N;CHARSET=UTF-8:'+D.n+';;;;','FN;CHARSET=UTF-8:'+D.n];
     if(D.org)L.push('ORG;CHARSET=UTF-8:'+D.org); if(D.t)L.push('TITLE;CHARSET=UTF-8:'+D.t);

@@ -704,6 +704,77 @@ content:
       - name: footer_line
         label: سطر أسفل الصفحة
         type: string
+  - name: pricing
+    label: الأسعار
+    type: file
+    path: _data/pricing.yml
+    format: yaml
+    fields:
+      - name: seo_title
+        label: عنوان الصفحة في محركات البحث
+        type: string
+      - name: seo_description
+        label: وصف الصفحة في محركات البحث
+        type: text
+      - name: badge
+        label: شارة أعلى الصفحة
+        type: string
+      - name: title
+        label: العنوان
+        type: string
+      - name: intro
+        label: المقدمة
+        type: text
+      - name: currency
+        label: العملة بعد السعر
+        type: string
+      - name: packages_title
+        label: عنوان الباقات
+        type: string
+      - name: packages
+        label: الباقات
+        description: اجعل الأسعار هنا مطابقة لأسعار مكتب الخدمات التقنية. السعر رقم فقط بلا عملة.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}: {price}'
+        fields:
+          - name: name
+            label: اسم الباقة
+            type: string
+          - name: price
+            label: السعر
+            type: string
+          - name: period
+            label: المدة
+            type: string
+          - name: updates
+            label: التحديثات
+            type: string
+          - name: includes
+            label: ماذا تشمل
+            type: string
+            list: true
+      - name: business_title
+        label: عنوان خدمات المنشآت
+        type: string
+      - name: business_text
+        label: نص خدمات المنشآت
+        type: text
+      - name: business_button
+        label: نص زر واتساب
+        type: string
+      - name: notes_title
+        label: عنوان المعلومات المهمة
+        type: string
+      - name: notes
+        label: المعلومات المهمة (الضريبة، المدة، طرق الدفع)
+        type: string
+        list: true
+      - name: whatsapp_message
+        label: رسالة واتساب الجاهزة
+        type: text
   - name: docs
     label: الوثائق (السياسات والأدلة)
     type: collection
