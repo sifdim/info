@@ -32,6 +32,15 @@ media:
       - jpg
       - jpeg
       - webp
+  - name: products
+    label: صور منتجات المزارعين
+    input: assets/img/products
+    output: /assets/img/products
+    extensions:
+      - png
+      - jpg
+      - jpeg
+      - webp
   - name: files
     label: الملفات والشهادات (PDF)
     input: assets/files
@@ -446,6 +455,164 @@ content:
       - name: license_button
         label: نص زر عرض الوثيقة
         type: string
+  - name: products
+    label: منتجات المزارعين (صفحات الباركود)
+    type: collection
+    path: _products
+    format: yaml-frontmatter
+    filename: '{fields.code}.md'
+    view:
+      fields:
+        - name
+        - farm
+        - code
+        - published
+      primary: name
+      sort:
+        - name
+    fields:
+      - name: code
+        label: رمز المنتج (رابط الصفحة)
+        type: string
+        required: true
+        description: بحروف إنجليزية صغيرة مثل sharafi-honey. الصفحة تكون على sifdim.sa/p/الرمز/ وهو المطبوع على الباركود، فلا تغيّره بعد الطباعة أبداً.
+        pattern:
+          regex: ^[a-z0-9-]+$
+          message: حروف إنجليزية صغيرة وأرقام وشرطات فقط.
+      - name: name
+        label: اسم المنتج
+        type: string
+        required: true
+      - name: farmer
+        label: اسم المزارع
+        type: string
+      - name: farm
+        label: اسم المزرعة
+        type: string
+      - name: region
+        label: المنطقة (تظهر على الصورة)
+        type: string
+        description: اتركه فارغاً ليظهر الافتراضي من الإعدادات.
+      - name: cover
+        label: الصورة الرئيسية
+        type: image
+        description: صورة عرضية (4:3). اضغطها قبل الرفع لتفتح بسرعة على شبكة الجوال.
+        options:
+          media: products
+      - name: gallery
+        label: صور إضافية
+        type: image
+        list: true
+        options:
+          media: products
+      - name: video
+        label: رابط فيديو يوتيوب
+        type: string
+        description: ارفع الفيديو على يوتيوب «غير مدرج» والصق الرابط هنا. لا ترفع الفيديو على الموقع نفسه.
+      - name: summary
+        label: سطر تعريفي قصير
+        type: text
+      - name: story
+        label: حكاية المنتج
+        type: text
+      - name: how
+        label: طريقة الزراعة أو الإنتاج
+        type: text
+      - name: badges
+        label: شارات (مثل طبيعي، بدون مبيدات)
+        type: string
+        list: true
+      - name: details
+        label: تفاصيل (الموسم، الوزن، السعر...)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}: {value}'
+        fields:
+          - name: label
+            label: البند
+            type: string
+          - name: value
+            label: القيمة
+            type: string
+      - name: whatsapp
+        label: رقم واتساب الطلب
+        type: string
+        description: مثل 0512345678. اتركه فارغاً لإخفاء زر الطلب.
+      - name: order_message
+        label: رسالة الطلب الجاهزة (اختياري)
+        type: string
+      - name: map
+        label: رابط موقع المزرعة في خرائط قوقل (اختياري)
+        type: string
+      - name: noindex
+        label: إخفاء الصفحة عن محركات البحث
+        type: boolean
+        default: false
+      - name: published
+        label: الصفحة منشورة
+        type: boolean
+        default: true
+  - name: products_settings
+    label: إعدادات صفحات المنتجات
+    type: file
+    path: _data/products.yml
+    format: yaml
+    fields:
+      - name: accent
+        label: اللون الرئيسي
+        type: string
+      - name: accent_rgb
+        label: اللون الرئيسي بصيغة RGB (مثل 63,125,58)
+        type: string
+      - name: background
+        label: لون الخلفية
+        type: string
+      - name: ink
+        label: لون العناوين
+        type: string
+      - name: default_region
+        label: المنطقة الافتراضية
+        type: string
+      - name: order_label
+        label: نص زر الطلب
+        type: string
+      - name: order_message
+        label: رسالة الطلب الافتراضية
+        type: string
+      - name: video_label
+        label: نص زر الفيديو
+        type: string
+      - name: story_title
+        label: عنوان الحكاية
+        type: string
+      - name: how_title
+        label: عنوان طريقة الزراعة
+        type: string
+      - name: details_title
+        label: عنوان التفاصيل
+        type: string
+      - name: gallery_title
+        label: عنوان الصور
+        type: string
+      - name: map_label
+        label: نص زر الخريطة
+        type: string
+      - name: share_label
+        label: نص زر المشاركة
+        type: string
+      - name: service_line
+        label: سطر سيفديم أسفل الصفحة
+        type: string
+      - name: service_url
+        label: رابط سيفديم
+        type: string
+      - name: sifdim_logo
+        label: شعار سيفديم (للخلفية الفاتحة)
+        type: image
+        options:
+          media: images
   - name: docs
     label: الوثائق (السياسات والأدلة)
     type: collection

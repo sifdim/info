@@ -13,8 +13,18 @@ collections:
   team:
     output: true
     permalink: /id/:name/
+  # صفحات منتجات المزارعين (الباركود): كل ملف داخل _products يصير صفحة على /p/رمز-المنتج/ مثل sifdim.sa/p/sharafi-honey/
+  # الرابط مطبوع على الملصقات: لا يتغير أبداً
+  products:
+    output: true
+    permalink: /p/:name/
 
 defaults:
+  - scope:
+      path: ""
+      type: products
+    values:
+      layout: product
   - scope:
       path: ""
       type: team
@@ -28,6 +38,7 @@ defaults:
 
 exclude:
   - README.md
+  - tools
   - sifdim-website.zip
 
 # ملف التبليغ عن الثغرات: sifdim.sa/.well-known/security.txt
