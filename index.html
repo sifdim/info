@@ -31,7 +31,7 @@ layout: null
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ s.seo_title }}</title>
   <meta name="description" content="{{ s.seo_description | escape }}">
-  <meta name="theme-color" content="{{ site.data.theme.navy | default: '#0B1426' }}">
+  <meta name="theme-color" content="{{ site.data.theme.navy | default: '#14102E' }}">
   {%- if s.maintenance %}
   <meta name="robots" content="noindex">
   {%- endif %}
@@ -41,7 +41,7 @@ layout: null
   <meta property="og:site_name" content="{{ L.brand_name | default: 'سيفديم' | escape }}">
   <meta property="og:title" content="{{ s.seo_title | escape }}">
   <meta property="og:description" content="{{ s.seo_description | escape }}">
-  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/qatt-band.png' | absolute_url }}">
+  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/sifdim/og-sifdim.png' | absolute_url }}">
 
   <link rel="icon" type="image/png" href="{{ s.favicon | default: '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
@@ -81,18 +81,17 @@ layout: null
         <p class="lede">{{ hero.lede }}</p>
       </div>
 
-      <!-- رمز سيفديم بأبعاد الدليل (7u × 5u): القاعدة هي المؤسسة، والأعمدة هم الممارسون -->
+      <!-- رمز «مجرّة S»: ذراعين تلتفّان حول نجمة. أيقِظ = الذراع الأولى، مكِّن = الثانية، أطلِق = النجمة تضيء وتنطلق -->
       <figure class="sigil" aria-hidden="true">
-        <svg viewBox="0 0 7 5" role="presentation">
-          <rect class="base" x="0" y="4" width="7" height="1" rx=".5"/>
-          <rect class="col c1" x="6" y="1.5" width="1" height="2.1" rx=".5"/>
-          <rect class="col c2" x="4" y="0" width="1" height="3.6" rx=".5"/>
-          <rect class="col c3" x="2" y="1.5" width="1" height="2.1" rx=".5"/>
+        <svg viewBox="16 2 68 96" role="presentation">
+          <path class="arm a1" pathLength="1" d="M65.97 47.59 L66.95 48.75 L67.84 50.06 L68.62 51.49 L69.28 53.05 L69.81 54.71 L70.20 56.47 L70.43 58.32 L70.48 60.23 L70.36 62.21 L70.06 64.22 L69.56 66.25 L68.86 68.29 L67.96 70.31 L66.86 72.30 L65.56 74.23 L64.06 76.10 L62.36 77.87 L60.47 79.53 L58.40 81.06 L56.15 82.44 L53.74 83.65 L51.18 84.68 L48.49 85.51 L45.67 86.13 L42.75 86.52 L39.75 86.67 L36.68 86.57 L33.57 86.21 L30.44 85.59 L27.31 84.69"/>
+          <path class="arm a2" pathLength="1" d="M34.03 52.41 L33.05 51.25 L32.16 49.94 L31.38 48.51 L30.72 46.95 L30.19 45.29 L29.80 43.53 L29.57 41.68 L29.52 39.77 L29.64 37.79 L29.94 35.78 L30.44 33.75 L31.14 31.71 L32.04 29.69 L33.14 27.70 L34.44 25.77 L35.94 23.90 L37.64 22.13 L39.53 20.47 L41.60 18.94 L43.85 17.56 L46.26 16.35 L48.82 15.32 L51.51 14.49 L54.33 13.87 L57.25 13.48 L60.25 13.33 L63.32 13.43 L66.43 13.79 L69.56 14.41 L72.69 15.31"/>
+          <path class="nova" d="M50 40Q51 49 60 50Q51 51 50 60Q49 51 40 50Q49 49 50 40Z"/>
         </svg>
         <div class="verbs"><span class="v1">{{ hero.verb_1 }}</span><span class="v2">{{ hero.verb_2 }}</span><span class="v3">{{ hero.verb_3 }}</span></div>
-        <span class="star" style="top:-6%;left:8%"></span>
-        <span class="star" style="top:18%;left:-4%;width:8px;height:8px"></span>
-        <span class="star" style="top:-14%;left:84%;width:9px;height:9px"></span>
+        <span class="star" style="top:2%;left:10%"></span>
+        <span class="star" style="top:30%;left:-2%;width:10px;height:10px"></span>
+        <span class="star" style="top:-4%;left:82%;width:11px;height:11px"></span>
       </figure>
     </div>
   </div>

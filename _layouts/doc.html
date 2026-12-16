@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ page.title }} | {{ s.legal_name }}</title>
   <meta name="description" content="{{ page.summary | escape }}">
-  <meta name="theme-color" content="{{ site.data.theme.navy | default: '#0B1426' }}">
+  <meta name="theme-color" content="{{ site.data.theme.navy | default: '#14102E' }}">
   {%- if s.maintenance %}
   <meta name="robots" content="noindex">
   {%- endif %}
@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="{{ L.brand_name | default: 'سيفديم' | escape }}">
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ page.summary | escape }}">
-  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/qatt-band.png' | absolute_url }}">
+  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/sifdim/og-sifdim.png' | absolute_url }}">
   <link rel="icon" type="image/png" href="{{ s.favicon | default: '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/brand.css' | relative_url }}">
@@ -34,9 +34,9 @@
     /* تذييل الكليشة: يتكرر في كل صفحة مطبوعة */
     @page{
       size:A4; margin:18mm 16mm 24mm;
-      @bottom-center{width:64%;content:"{{ s.legal_name }}  ·  {{ L.cr_label | default: 'السجل التجاري' }} {{ s.cr_number }}  ·  {{ contact.email }}";font-family:'IBM Plex Sans Arabic',sans-serif;font-size:7.5pt;color:#6A7282}
-      @bottom-left{width:18%;content:counter(page) " / " counter(pages);font-family:'IBM Plex Sans Arabic',sans-serif;font-size:7.5pt;color:#6A7282}
-      @bottom-right{width:18%;content:"{{ page.code }} · {{ page.version }}";font-family:'IBM Plex Sans Arabic',sans-serif;font-size:7.5pt;color:#6A7282}
+      @bottom-center{width:64%;content:"{{ s.legal_name }}  ·  {{ L.cr_label | default: 'السجل التجاري' }} {{ s.cr_number }}  ·  {{ contact.email }}";font-family:'IBM Plex Sans Arabic',sans-serif;font-size:7.5pt;color:#5D5880}
+      @bottom-left{width:18%;content:counter(page) " / " counter(pages);font-family:'IBM Plex Sans Arabic',sans-serif;font-size:7.5pt;color:#5D5880}
+      @bottom-right{width:18%;content:"{{ page.code }} · {{ page.version }}";font-family:'IBM Plex Sans Arabic',sans-serif;font-size:7.5pt;color:#5D5880}
     }
   </style>
   {%- if s.umami_website_id != blank %}
@@ -91,12 +91,12 @@
 
       <!-- الكليشة: ترويسة الخطاب الرسمي -->
       <div class="letterhead">
-        <img class="lh-ar" src="{{ '/assets/img/wordmark-ar.png' | relative_url }}" alt="{{ L.brand_name | default: 'سيفديم' }}">
+        <img class="lh-ar" src="{{ '/assets/img/sifdim/sifdim-arabic-color.svg' | relative_url }}" alt="{{ L.brand_name | default: 'سيفديم' }}">
         <div class="lh-names">
           <strong>{{ s.legal_name }}</strong>
           <span lang="en" dir="ltr">{{ s.legal_name_en }}</span>
         </div>
-        <img class="lh-en" src="{{ '/assets/img/wordmark-en.png' | relative_url }}" alt="{{ s.legal_name_en }}">
+        <img class="lh-en" src="{{ '/assets/img/sifdim/sifdim-english-wordmark-ink.svg' | relative_url }}" alt="{{ s.legal_name_en }}">
       </div>
       <span class="bar lh-rule" aria-hidden="true"></span>
 

@@ -15,30 +15,30 @@ a{color:inherit}
 [hidden]{display:none !important}
 
 /* ---------- الرأس ---------- */
-.jh{position:relative;isolation:isolate;overflow:hidden;background:var(--sifdim-navy);color:#E9E4D8;padding:max(20px,env(safe-area-inset-top)) 20px 72px;text-align:center}
+.jh{position:relative;isolation:isolate;overflow:hidden;background:var(--sifdim-navy);color:#E9E5F5;padding:max(20px,env(safe-area-inset-top)) 20px 72px;text-align:center}
 .jh::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.6;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23D8A657' fill-opacity='.28'%3E%3Cpath d='M36 33.4l2.6 2.6-2.6 2.6-2.6-2.6z'/%3E%3Cpath d='M0-2.6L2.6 0 0 2.6-2.6 0zM72-2.6l2.6 2.6-2.6 2.6-2.6-2.6zM0 69.4L2.6 72 0 74.6-2.6 72zM72 69.4l2.6 2.6-2.6 2.6-2.6-2.6z'/%3E%3C/g%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23F2B84B' fill-opacity='.28'%3E%3Cpath d='M36 33.4l2.6 2.6-2.6 2.6-2.6-2.6z'/%3E%3Cpath d='M0-2.6L2.6 0 0 2.6-2.6 0zM72-2.6l2.6 2.6-2.6 2.6-2.6-2.6zM0 69.4L2.6 72 0 74.6-2.6 72zM72 69.4l2.6 2.6-2.6 2.6-2.6-2.6z'/%3E%3C/g%3E%3C/svg%3E");
   -webkit-mask-image:linear-gradient(#000 20%,transparent 95%);mask-image:linear-gradient(#000 20%,transparent 95%)}
 .jh-in{max-width:640px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
-.parent{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 14px;border:1px solid var(--navy-2);border-radius:999px;font-size:12.5px;color:#AEB6C6;text-decoration:none}
+.parent{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 14px;border:1px solid var(--navy-2);border-radius:999px;font-size:12.5px;color:#B9B2DD;text-decoration:none}
 .parent img{height:20px;width:auto}
 .parent:hover{border-color:var(--sifdim-gold)}
 .bx{width:min(62vw,250px);height:auto;margin:26px 0 6px}
 .event{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--sifdim-gold)}
-.event i{width:7px;height:7px;background:var(--sifdim-gold);transform:rotate(45deg)}
-.jh h1{margin-top:10px;font-size:clamp(30px,8vw,44px);line-height:1.25;font-weight:700;color:#FBF8F2}
-.jh .lead{margin-top:10px;max-width:46ch;font-size:15.5px;line-height:1.85;color:#C3CAD6;text-wrap:pretty}
+.event i{width:11px;height:11px;background:var(--sifdim-gold);clip-path:var(--star-shape)}
+.jh h1{margin-top:10px;font-size:clamp(30px,8vw,44px);line-height:1.25;font-weight:700;color:#FBFAFE}
+.jh .lead{margin-top:10px;max-width:46ch;font-size:15.5px;line-height:1.85;color:#C9C3E0;text-wrap:pretty}
 
 /* ---------- البطاقة ---------- */
 .jm{flex:1;width:100%;max-width:720px;margin:-44px auto 0;padding:0 14px 40px;position:relative;z-index:1}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 18px 26px;box-shadow:0 18px 40px -28px rgba(11,20,38,.35)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 18px 26px;box-shadow:0 18px 40px -28px rgba(20,16,46,.35)}
 @media (min-width:640px){.card{padding:30px 32px 34px}}
 
 .step + .step,#rest > .step:first-child{margin-top:30px}
 .step legend{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;color:var(--ink);margin-bottom:16px}
-/* رقم الخطوة داخل معيّن سيفديم */
+/* رقم الخطوة داخل دائرة النجمة */
 .n{position:relative;width:30px;height:30px;flex:none;display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--sifdim-navy)}
-.n::before{content:"";position:absolute;inset:4px;z-index:-1;background:var(--sifdim-gold);transform:rotate(45deg);border-radius:3px}
+.n::before{content:"";position:absolute;inset:4px;z-index:-1;background:var(--sifdim-gold);border-radius:50%}
 .n{isolation:isolate}
 
 /* ---------- اختيار الصفة ---------- */
@@ -69,7 +69,7 @@ input[type=text],input:not([type]),input[type=tel],input[type=email],input[type=
   border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;line-height:1.5;transition:border-color .15s}
 textarea{resize:vertical;min-height:88px}
 select{appearance:none;-webkit-appearance:none;padding-left:38px;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236A7282' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235D5880' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:left 12px center;background-size:18px}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sifdim-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--sifdim-gold) 25%,transparent)}
@@ -105,7 +105,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sifdim-g
 
 /* زر الإرسال */
 .send{margin-top:24px;width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;
-  font:inherit;font-size:17px;font-weight:600;color:#FBF8F2;background:var(--sifdim-navy);border:0;border-radius:14px;cursor:pointer;transition:background-color .15s,color .15s}
+  font:inherit;font-size:17px;font-weight:600;color:#FBFAFE;background:var(--sifdim-navy);border:0;border-radius:14px;cursor:pointer;transition:background-color .15s,color .15s}
 .send:hover{background:var(--sifdim-gold);color:var(--sifdim-navy)}
 .send[disabled]{opacity:.75;cursor:wait}
 .send .sp{display:none;width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite}
@@ -127,7 +127,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sifdim-g
 .closed{text-align:center;padding-block:36px;color:var(--ink)}
 
 /* ---------- التذييل ---------- */
-.jf{margin-top:auto;background:var(--sifdim-navy);color:#9AA4B6;font-size:13px}
+.jf{margin-top:auto;background:var(--sifdim-navy);color:#A49EC4;font-size:13px}
 .jf .qatt{width:100%;height:auto;max-height:70px;object-fit:cover;object-position:center}
 .jf-in{max-width:720px;margin:0 auto;padding:16px 20px max(20px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
 
