@@ -16,13 +16,13 @@ permalink: /join/
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ J.title }} | بِكسلة من سيفديم</title>
   <meta name="description" content="{{ J.lead | strip_newlines | escape }}">
-  <meta name="theme-color" content="{{ site.data.theme.navy | default: '#0B1426' }}">
+  <meta name="theme-color" content="{{ site.data.theme.navy | default: '#14102E' }}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SA">
   <meta property="og:site_name" content="سيفديم">
   <meta property="og:title" content="{{ J.title | escape }} | بِكسلة من سيفديم">
   <meta property="og:description" content="{{ J.lead | strip_newlines | escape }}">
-  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/qatt-band.png' | absolute_url }}">
+  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/sifdim/og-sifdim.png' | absolute_url }}">
   <link rel="icon" type="image/png" href="{{ s.favicon | default: '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/brand.css' | relative_url }}">
@@ -36,7 +36,7 @@ permalink: /join/
 
 <header class="jh">
   <div class="jh-in">
-    <a class="parent" href="{{ '/' | relative_url }}"><span>من منتجات</span><img src="{{ s.logo | default: '/assets/img/logo-on-dark.png' | relative_url }}" alt="سيفديم" height="22"></a>
+    <a class="parent" href="{{ '/' | relative_url }}"><span>من منتجات</span><img src="{{ s.logo | default: '/assets/img/sifdim/sifdim-arabic-color-dark.svg' | relative_url }}" alt="سيفديم" height="22"></a>
     <img class="bx" src="{{ '/assets/img/join/bixala-on-dark.svg' | relative_url }}" alt="بِكسلة" width="1570" height="576">
     {%- if J.event_show and J.event_label != blank %}
     <p class="event"><i aria-hidden="true"></i>{{ J.event_label }}</p>
@@ -292,7 +292,7 @@ permalink: /join/
 </main>
 
 <footer class="jf">
-  <img class="qatt" src="{{ '/assets/img/qatt-band.png' | relative_url }}" alt="" width="2400" height="594">
+  <img class="qatt" src="{{ '/assets/img/sifdim/band-constellation.svg' | relative_url }}" alt="" width="2400" height="240">
   <div class="jf-in">
     <span>{{ s.footer_line }}</span>
     <span>{{ s.footer_motto }}</span>

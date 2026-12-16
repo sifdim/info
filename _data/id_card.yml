@@ -1,9 +1,9 @@
 sifdim_name: سيفديم
-sifdim_logo: /assets/img/id/sifdim.png
-sifdim_accent: '#d2a64e'
-sifdim_accent_rgb: 210,166,78
-sifdim_background: '#0b1426'
-sifdim_on_accent: '#0b1426'
+sifdim_logo: /assets/img/sifdim/sifdim-arabic-color-dark.svg
+sifdim_accent: '#f2b84b'
+sifdim_accent_rgb: 242,184,75
+sifdim_background: '#14102e'
+sifdim_on_accent: '#14102e'
 bixala_name: بِكسلة
 bixala_name_en: Bixala
 bixala_logo: /assets/img/id/bixala.png

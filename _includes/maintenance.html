@@ -11,35 +11,35 @@
   body:not(.is-maint) > .maint{display:none}
   .preview-bar{display:none}
   body.is-preview > .preview-bar{display:flex;position:fixed;inset:auto 0 0 0;z-index:99;align-items:center;justify-content:center;gap:14px;padding:8px 16px;background:var(--sifdim-gold);color:var(--sifdim-navy);font:600 14px/1.5 var(--font)}
-  .preview-bar button{font:inherit;color:#FBF8F2;background:var(--sifdim-navy);border:0;border-radius:999px;padding:3px 14px;cursor:pointer}
+  .preview-bar button{font:inherit;color:#FBFAFE;background:var(--sifdim-navy);border:0;border-radius:999px;padding:3px 14px;cursor:pointer}
 
-  .maint{position:fixed;inset:0;z-index:90;overflow:auto;display:grid;grid-template-rows:auto 1fr auto;background:var(--sifdim-navy);color:#C3CAD6;font-family:var(--font);isolation:isolate}
-  /* نمط المعيّنات نفسه المستعمل في رأس الموقع */
+  .maint{position:fixed;inset:0;z-index:90;overflow:auto;display:grid;grid-template-rows:auto 1fr auto;background:var(--sifdim-navy);color:#C9C3E0;font-family:var(--font);isolation:isolate}
+  /* نجوم صغيرة متباعدة (نجمة الشعار الرباعية) */
   .maint::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23D8A657' fill-opacity='.28'%3E%3Cpath d='M36 33.4l2.6 2.6-2.6 2.6-2.6-2.6z'/%3E%3Cpath d='M0-2.6L2.6 0 0 2.6-2.6 0zM72-2.6l2.6 2.6-2.6 2.6-2.6-2.6zM0 69.4L2.6 72 0 74.6-2.6 72zM72 69.4l2.6 2.6-2.6 2.6-2.6-2.6z'/%3E%3C/g%3E%3C/svg%3E");
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23F2B84B' fill-opacity='.3'%3E%3Cpath d='M36 32Q36.4 35.6 40 36Q36.4 36.4 36 40Q35.6 36.4 32 36Q35.6 35.6 36 32Z'/%3E%3C/g%3E%3Cg fill='%23F5F2FB' fill-opacity='.18'%3E%3Ccircle cx='0' cy='0' r='1.3'/%3E%3Ccircle cx='72' cy='0' r='1.3'/%3E%3Ccircle cx='0' cy='72' r='1.3'/%3E%3Ccircle cx='72' cy='72' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
     -webkit-mask-image:linear-gradient(to left, transparent 35%, #000 90%);mask-image:linear-gradient(to left, transparent 35%, #000 90%)}
   .maint > div{width:100%;max-width:1160px;margin-inline:auto;padding-inline:max(24px, env(safe-area-inset-left,0px))}
   .maint-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:36px}
   .maint-top img{height:52px;width:auto}
-  .maint-top span{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#AEB6C6}
-  .maint-top span::before{content:"";width:8px;height:8px;background:var(--sifdim-gold);transform:rotate(45deg);flex:none}
+  .maint-top span{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#B9B2DD}
+  .maint-top span::before{content:"";width:12px;height:12px;background:var(--sifdim-gold);clip-path:var(--star-shape,none);flex:none}
   .maint-main{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:32px}
   .scene{width:100%;height:auto;overflow:visible}
-  .maint h1{font-size:clamp(46px,7vw,92px);line-height:1.14;font-weight:700;color:#FBF8F2;margin:0}
+  .maint h1{font-size:clamp(46px,7vw,92px);line-height:1.14;font-weight:700;color:#FBFAFE;margin:0}
   .maint p.t{font-size:clamp(17px,1.7vw,20px);line-height:1.85;max-width:40ch;margin:24px 0 0}
   .maint-reach{display:grid;gap:10px;margin-top:36px}
   .maint-reach div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
-  .maint-reach small{font-size:15px;color:#9AA4B6;min-width:4.5em}
+  .maint-reach small{font-size:15px;color:#A49EC4;min-width:4.5em}
   .maint-reach a{font-size:clamp(20px,2.4vw,28px);font-weight:600;line-height:1.3;color:var(--sifdim-gold);text-decoration:none;direction:ltr;unicode-bidi:isolate;padding-block:6px}
   .maint-reach a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-  .maint-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--navy-2);padding-block:20px 28px;font-size:14px;color:#8E98A9}
+  .maint-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--navy-2);padding-block:20px 28px;font-size:14px;color:#9690B5}
 
   /* ألوان المشهد */
   .scene .gold{fill:var(--sifdim-gold)}
-  .scene .ln{fill:none;stroke:#8E98A9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .scene .ln{fill:none;stroke:#9690B5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .scene .lg{fill:none;stroke:var(--sifdim-gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .scene .dim{fill:#2B3753}
-  .scene .soft{fill:#18253D;stroke:#3A4866;stroke-width:1.5}
+  .scene .dim{fill:#2E2756}
+  .scene .soft{fill:#1E1840;stroke:#3D3570;stroke-width:1.5}
 
   /* 1) الرافعة تبني أعمدة سيفديم: الحمولة تنزل، والعمود ينهض */
   .trolley{animation:trolley 9s ease-in-out infinite}
@@ -50,7 +50,7 @@
   @keyframes trolley{0%,100%{transform:translateX(0)}33%{transform:translateX(-64px)}66%{transform:translateX(-128px)}}
   @keyframes cable{0%,24%,33%,57%,66%,90%,100%{transform:scaleY(1)}12%,45%,78%{transform:scaleY(2.6)}}
   @keyframes load{0%,24%,33%,57%,66%,90%,100%{transform:translateY(0)}12%,45%,78%{transform:translateY(64px)}}
-  @keyframes grow{0%{transform:scaleY(0);fill:#2B3753}30%{transform:scaleY(1);fill:#2B3753}42%,90%{transform:scaleY(1);fill:var(--sifdim-gold);opacity:1}100%{transform:scaleY(1);fill:var(--sifdim-gold);opacity:0}}
+  @keyframes grow{0%{transform:scaleY(0);fill:#2E2756}30%{transform:scaleY(1);fill:#2E2756}42%,90%{transform:scaleY(1);fill:var(--sifdim-gold);opacity:1}100%{transform:scaleY(1);fill:var(--sifdim-gold);opacity:0}}
 
   /* 2) الدرون: تحلّق وتمسح الموقع */
   .drone{animation:fly 14s ease-in-out infinite}

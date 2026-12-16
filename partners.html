@@ -20,7 +20,7 @@ permalink: /partners/
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ P.seo_title | default: P.title }}</title>
   <meta name="description" content="{{ P.seo_description | strip_newlines | escape }}">
-  <meta name="theme-color" content="#0b1426">
+  <meta name="theme-color" content="#14102e">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SA">
   <meta property="og:site_name" content="سيفديم">
@@ -38,7 +38,7 @@ permalink: /partners/
   <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ s.umami_website_id }}"></script>
   {%- endif %}
   <style>
-    :root{--navy:#0b1426;--navy2:#121e36;--line:#22304d;--gold:#d2a64e;--goldL:#e6c27c;--ivory:#f3e6c8;--txt:#d9dde6;--mute:#9aa3b5}
+    :root{--navy:#14102e;--navy2:#1a1538;--line:#2e2756;--gold:#f2b84b;--goldL:#f6cd7a;--ivory:#ece7fb;--txt:#dedaec;--mute:#a49ec4}
     *{box-sizing:border-box;margin:0;padding:0}
     html{background:var(--navy)}
     body{min-height:100vh;background:var(--navy);color:var(--txt);font:400 16px/1.8 var(--font);-webkit-font-smoothing:antialiased}
@@ -54,7 +54,7 @@ permalink: /partners/
     .hero .cta{margin-top:20px}
     section{margin-top:26px}
     h2{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.4;font-weight:700;color:var(--ivory)}
-    h2::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+    h2::before{content:"";flex:none;width:13px;height:13px;background:var(--gold);clip-path:var(--star-shape)}
     .sub{margin-top:6px;font-size:14.5px;color:var(--mute)}
     ul.list{margin-top:12px;list-style:none;display:grid;gap:8px}
     ul.list li{position:relative;padding:11px 40px 11px 14px;border-radius:12px;background:var(--navy2);border:1px solid var(--line);font-size:15px;line-height:1.7}
@@ -68,23 +68,23 @@ permalink: /partners/
     ol.term{margin-top:12px;list-style:none;counter-reset:t;display:grid;gap:10px}
     ol.term li{counter-increment:t;display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.7}
     ol.term li::before{content:counter(t);flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--navy2);border:1px solid var(--line);color:var(--gold);font-weight:700;font-size:14px}
-    .join{margin-top:30px;padding:20px 18px;border-radius:18px;background:linear-gradient(160deg,#16244a,var(--navy2));border:1px solid var(--line);text-align:center}
+    .join{margin-top:30px;padding:20px 18px;border-radius:18px;background:linear-gradient(160deg,#241d4a,var(--navy2));border:1px solid var(--line);text-align:center}
     .join h2{justify-content:center}
     .join h2::before{display:none}
     .join p{margin-top:6px;font-size:15px;color:var(--txt)}
-    .cta{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;margin-top:16px;border-radius:14px;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 14px 30px -14px rgba(210,166,78,.7)}
+    .cta{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;margin-top:16px;border-radius:14px;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;font-size:17px;box-shadow:0 14px 30px -14px rgba(242,184,75,.7)}
     .cta:hover{background:var(--goldL)}
     .cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
     .cta svg{width:22px;height:22px}
     .terms{margin-top:14px;font-size:13px;line-height:1.8;color:var(--mute)}
-    footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:#7a849a;text-align:center}
+    footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:#807a9f;text-align:center}
     footer a{color:inherit}
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <a href="{{ '/' | relative_url }}"><img src="{{ s.logo | default: '/assets/img/logo-on-dark.png' | relative_url }}" alt="سيفديم" height="34"></a>
+    <a href="{{ '/' | relative_url }}"><img src="{{ s.logo | default: '/assets/img/sifdim/sifdim-arabic-color-dark.svg' | relative_url }}" alt="سيفديم" height="34"></a>
     {%- if P.badge != blank %}<span class="badge">{{ P.badge }}</span>{% endif %}
   </header>
 
