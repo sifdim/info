@@ -1,5 +1,5 @@
 open: true
-endpoint: https://script.google.com/macros/s/AKfycbw5sL4Kgtp2yX3xXI9UU9wZPnkVoSvTS0ru0YSeOaZJ3apny7V01fwaiq9RbKJg7MkKEw/exec
+endpoint: ""  # 2026-12-17: أوقفناه. الاستمارة صارت store.sifdim.sa/join (بيانات في لوحة المتجر)
 title: سجّل اهتمامك
 lead: بِكسلة أول منتجات سيفديم. نرقمن القطع الحرفية والموروثة مع قصصها، ونوصلها
   إلى من يقدّرها من سياح وهواة وفنادق، ثم إلى مطوّري الألعاب. اختر صفتك واترك
