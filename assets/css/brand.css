@@ -1,6 +1,9 @@
 /* ==========================================================
-   هوية سيفديم — من «دليل الهوية البصرية» الإصدار 1.0 (أكتوبر 2026)
+   هوية سيفديم «ليل وسديم» (اعتمدها سعيد 2026-12-31، وألغت «مجرّة S»)
    كل ألوان الموقع وخطوطه تُعدَّل من هذا الملف فقط.
+   أسماء المتغيرات القديمة (navy/gold/ivory/nebula) باقية عشان القوالب ولوحة التحكم ما تنكسر،
+   بس قيمها صارت: ليل، أحمر السديم على الليل، كريمي، أحمر السديم على الفاتح. ما فيه ذهبي ولا بنفسجي.
+   النسخة اللي قبلها محفوظة في الـ commit bafb4ef.
    ========================================================== */
 
 /* الخط: IBM Plex Sans Arabic (مجاني، رخصة OFL مرفقة في مجلد الخطوط) */
@@ -11,29 +14,35 @@
 
 :root{
   /* ألوان الدليل */
-  --sifdim-navy:   #0B1426;  /* الأساسي: كحلي سيفديم  (60% من التصميم) */
-  --sifdim-gold:   #D8A657;  /* الأساسي: ذهبي النجم    (10%) */
-  --sifdim-ivory:  #F3E6C8;  /* مساند: عاجي */
-  --sifdim-cloud:  #F4F5F9;  /* مساند: رمادي السحاب */
-  --sifdim-nebula: #7D5BD0;  /* بنفسجي السديم: للتدرجات فقط */
-  --sifdim-white:  #FFFFFF;  /* (25%) */
+  --sifdim-navy:   #141A3A;  /* الليل: الأساسي */
+  --sifdim-gold:   #E0405F;  /* أحمر السديم على الليل: أشكال وخطوط بس (تباين 4.1، ما ينكتب فيه كلام صغير) */
+  --sifdim-nebula: #B3123B;  /* أحمر السديم على الفاتح: لمسات ونص (تباين 6) */
+  --sifdim-nebula-d:#EFB0BC; /* الوردي اللي في ذيل الشعار */
+  --rose:          #EFB0BC;  /* كلام اللمسات على الليل (تباين 9.4) */
+  --cream:         #F1EFE7;  /* الأزرار والأرقام الكبيرة على الليل */
+  --sifdim-cloud:  #F1EFE7;  /* الكريمي: خلفية الصفحة */
+  --sifdim-ivory:  #E6E1D3;  /* كريمي أغمق: الأقسام الدافية والشرائح */
+  --sifdim-white:  #FFFFFF;
 
-  /* مشتقات للموقع (ليست في الدليل، أُضيفت لوضوح القراءة) */
-  --gold-ink: #8A611D;       /* ذهبي داكن للنصوص الصغيرة على الخلفيات الفاتحة: الذهبي الأصلي ضعيف التباين على الأبيض */
-  --navy-2:   #1E2B46;       /* كحلي أفتح للخطوط الفاصلة داخل الكحلي */
-  --nebula-blue: #2E5AA0;    /* أزرق مرافق لبنفسجي السديم في توهج الرأس فقط */
-  --dormant:  #2B3753;       /* لون العمود قبل أن «يستيقظ» في حركة الرمز */
+  /* المعيّن: نقاط الشعار. لكل العلامات الصغيرة */
+  --star-shape:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  --glow:linear-gradient(to left,#141A3A,#1C1535 30%,#5C0B36 60%,#B3123B); /* تدرج الهوية: ليل ← سديم */
 
-  /* ألوان نقش القط العسيري: لشريط الشعار المتحرك فقط */
-  --qatt-red:#D62F2F; --qatt-yellow:#F4C430; --qatt-green:#2E9E5B; --qatt-blue:#2F6FDB; --qatt-orange:#F08A24;
+  /* مشتقات للموقع */
+  --accent:   var(--sifdim-nebula); /* المعيّنات الصغيرة على الفاتح */
+  --gold-ink: #B3123B;       /* نص اللمسات الصغيرة على الفاتح (تباين AA) */
+  --accent-ink: var(--gold-ink);
+  --navy-2:   #2A3156;       /* خطوط فاصلة داخل الغامق */
+  --nebula-blue: #5C0B36;    /* النبيذي: وسط التدرج، في توهّج الرأس فقط */
+  --dormant:  #2C3459;
 
   /* أدوار الألوان في الصفحة */
   --bg:      var(--sifdim-cloud);
   --surface: var(--sifdim-white);
   --ink:     var(--sifdim-navy);
-  --body:    #3B4456;
-  --muted:   #6A7282;
-  --line:    #E3E6EE;
+  --body:    #3B3F55;
+  --muted:   #5A5E75;
+  --line:    #DEDACD;
   --chip:    var(--sifdim-ivory);
   --warm:    var(--sifdim-ivory);   /* خلفية قسم الرؤية والقيم */
   --plain:   var(--sifdim-white);   /* خلفية الأقسام البيضاء */
@@ -44,11 +53,11 @@
 /* الوضع الداكن حسب إعداد الجهاز */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0A111F; --surface:#111B2E; --ink:#F1EDE4; --body:#C4CAD5; --muted:#8E98A9; --line:#24324C; --chip:#18253D; --gold-ink:var(--sifdim-gold); --warm:#121C30; --plain:#0E1728;
+    --bg:#0D1126; --surface:#1B2145; --ink:#F1EFE7; --body:#C9CAD3; --muted:#A6A8BA; --line:#2C3459; --chip:#1D2448; --gold-ink:var(--rose); --glow:linear-gradient(to left,#F1EFE7,#EFB0BC 50%,#E0405F); --accent:var(--sifdim-gold); --warm:#1B2145; --plain:#161C3C;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A111F; --surface:#111B2E; --ink:#F1EDE4; --body:#C4CAD5; --muted:#8E98A9; --line:#24324C; --chip:#18253D; --gold-ink:var(--sifdim-gold); --warm:#121C30; --plain:#0E1728;
+  --bg:#0D1126; --surface:#1B2145; --ink:#F1EFE7; --body:#C9CAD3; --muted:#A6A8BA; --line:#2C3459; --chip:#1D2448; --gold-ink:var(--rose); --glow:linear-gradient(to left,#F1EFE7,#EFB0BC 50%,#E0405F); --accent:var(--sifdim-gold); --warm:#1B2145; --plain:#161C3C;
   color-scheme:dark;
 }

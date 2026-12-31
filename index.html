@@ -31,7 +31,7 @@ layout: null
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ s.seo_title }}</title>
   <meta name="description" content="{{ s.seo_description | escape }}">
-  <meta name="theme-color" content="{{ site.data.theme.navy | default: '#0B1426' }}">
+  <meta name="theme-color" content="{{ site.data.theme.navy | default: '#141A3A' }}">
   {%- if s.maintenance %}
   <meta name="robots" content="noindex">
   {%- endif %}
@@ -41,7 +41,7 @@ layout: null
   <meta property="og:site_name" content="{{ L.brand_name | default: 'سيفديم' | escape }}">
   <meta property="og:title" content="{{ s.seo_title | escape }}">
   <meta property="og:description" content="{{ s.seo_description | escape }}">
-  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/qatt-band.png' | absolute_url }}">
+  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/sifdim/og-sifdim.png' | absolute_url }}">
 
   <link rel="icon" type="image/png" href="{{ s.favicon | default: '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
@@ -81,18 +81,14 @@ layout: null
         <p class="lede">{{ hero.lede }}</p>
       </div>
 
-      <!-- رمز سيفديم بأبعاد الدليل (7u × 5u): القاعدة هي المؤسسة، والأعمدة هم الممارسون -->
+      <!-- رمز سيفديم: الحلقة = أيقِظ، الحرف يكتمل = مكِّن، الذيل يتفتّت بكسلات تنطلق = أطلِق (نفس الصورة 3 طبقات مقصوصة) -->
       <figure class="sigil" aria-hidden="true">
-        <svg viewBox="0 0 7 5" role="presentation">
-          <rect class="base" x="0" y="4" width="7" height="1" rx=".5"/>
-          <rect class="col c1" x="6" y="1.5" width="1" height="2.1" rx=".5"/>
-          <rect class="col c2" x="4" y="0" width="1" height="3.6" rx=".5"/>
-          <rect class="col c3" x="2" y="1.5" width="1" height="2.1" rx=".5"/>
-        </svg>
+        <div class="mk">
+          {%- assign mk = '/assets/img/sifdim/symbol-dark.svg' | relative_url %}
+          <img class="m1" src="{{ mk }}" alt="" width="483" height="689"><img class="m2" src="{{ mk }}" alt="" width="483" height="689"><img class="m3" src="{{ mk }}" alt="" width="483" height="689">
+          <i class="px" style="--x:-7%;--y:9%"></i><i class="px" style="--x:-14%;--y:15%;--s:7px;--d:2.2s"></i><i class="px" style="--x:-12%;--y:4%;--s:8px;--d:2.3s"></i><i class="px" style="--x:-23%;--y:10%;--s:6px;--d:2.4s"></i><i class="px" style="--x:-32%;--y:17%;--s:5px;--d:2.5s"></i><i class="px" style="--x:-30%;--y:5%;--s:4px;--d:2.6s"></i>
+        </div>
         <div class="verbs"><span class="v1">{{ hero.verb_1 }}</span><span class="v2">{{ hero.verb_2 }}</span><span class="v3">{{ hero.verb_3 }}</span></div>
-        <span class="star" style="top:-6%;left:8%"></span>
-        <span class="star" style="top:18%;left:-4%;width:8px;height:8px"></span>
-        <span class="star" style="top:-14%;left:84%;width:9px;height:9px"></span>
       </figure>
     </div>
   </div>
