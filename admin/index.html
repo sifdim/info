@@ -41,7 +41,7 @@ layout: null
     </div>
     <div class="actions">
       <a class="btn" href="{{ s.cms_url | default: 'https://app.pagescms.org' }}">تعديل محتوى الموقع</a>
-      {%- if s.umami_share_url != blank %}
+      {%- if s.umami_share_url.size > 0 %}
       <a class="btn ghost" href="{{ s.umami_share_url }}" target="_blank" rel="noopener">فتح الإحصاءات كاملة</a>
       {%- endif %}
       <a class="btn ghost" href="{{ '/' | relative_url }}">عرض الموقع</a>
@@ -49,7 +49,7 @@ layout: null
   </header>
 
   <h2>إحصاءات الزوار</h2>
-  {%- if s.umami_share_url != blank %}
+  {%- if s.umami_share_url.size > 0 %}
   <iframe class="stats" src="{{ s.umami_share_url }}" title="إحصاءات موقع سيفديم" loading="lazy"></iframe>
   {%- else %}
   <div class="empty">
