@@ -1234,6 +1234,7 @@ content:
         list: true
         fields:
           - { name: name, label: الاسم, type: string }
+          - { name: icon, label: الشعار (مربع), type: image }
           - { name: text, label: الوصف, type: string }
           - { name: status, label: الحالة, type: string }
           - { name: url, label: الرابط, type: string }
