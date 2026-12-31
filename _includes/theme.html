@@ -5,13 +5,13 @@
 {%- assign t = site.data.theme -%}
 <style>
   :root{
-    {%- if t.navy != blank %}--sifdim-navy:{{ t.navy }};{% endif %}
-    {%- if t.gold != blank %}--sifdim-gold:{{ t.gold }};{% endif %}
-    {%- if t.ivory != blank %}--sifdim-ivory:{{ t.ivory }};{% endif %}
-    {%- if t.cloud != blank %}--sifdim-cloud:{{ t.cloud }};{% endif %}
-    {%- if t.nebula != blank %}--sifdim-nebula:{{ t.nebula }};{% endif %}
-    {%- if t.gold_text != blank %}--gold-ink:{{ t.gold_text }};{% endif %}
+    {%- if t.navy.size > 0 %}--sifdim-navy:{{ t.navy }};{% endif %}
+    {%- if t.gold.size > 0 %}--sifdim-gold:{{ t.gold }};{% endif %}
+    {%- if t.ivory.size > 0 %}--sifdim-ivory:{{ t.ivory }};{% endif %}
+    {%- if t.cloud.size > 0 %}--sifdim-cloud:{{ t.cloud }};{% endif %}
+    {%- if t.nebula.size > 0 %}--sifdim-nebula:{{ t.nebula }};{% endif %}
+    {%- if t.gold_text.size > 0 %}--gold-ink:{{ t.gold_text }};{% endif %}
   }
-  {%- if t.ticker_ar_seconds != blank %}.ticker.is-ready .tk.ar{animation-duration:{{ t.ticker_ar_seconds }}s}{% endif %}
-  {%- if t.ticker_en_seconds != blank %}.ticker.is-ready .tk.en{animation-duration:{{ t.ticker_en_seconds }}s}{% endif %}
+  {%- if t.ticker_ar_seconds.size > 0 %}.ticker.is-ready .tk.ar{animation-duration:{{ t.ticker_ar_seconds }}s}{% endif %}
+  {%- if t.ticker_en_seconds.size > 0 %}.ticker.is-ready .tk.en{animation-duration:{{ t.ticker_en_seconds }}s}{% endif %}
 </style>

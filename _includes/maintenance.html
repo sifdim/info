@@ -93,8 +93,8 @@
       <h1>{{ s.maintenance_title | default: "تحت الإنشاء" }}</h1>
       <p class="t">{{ s.maintenance_text }}</p>
       <div class="maint-reach">
-        {%- if contact.whatsapp_intl != blank %}<div><small>{{ L.whatsapp_label | default: 'واتساب' }}</small><a href="https://wa.me/{{ contact.whatsapp_intl }}" target="_blank" rel="noopener">{{ contact.whatsapp }}</a></div>{% endif %}
-        {%- if contact.email != blank %}<div><small>{{ L.email_label | default: 'البريد' }}</small><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></div>{% endif %}
+        {%- if contact.whatsapp_intl.size > 0 %}<div><small>{{ L.whatsapp_label | default: 'واتساب' }}</small><a href="https://wa.me/{{ contact.whatsapp_intl }}" target="_blank" rel="noopener">{{ contact.whatsapp }}</a></div>{% endif %}
+        {%- if contact.email.size > 0 %}<div><small>{{ L.email_label | default: 'البريد' }}</small><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></div>{% endif %}
       </div>
     </div>
     <svg class="scene" viewBox="0 -64 920 424" role="img" aria-label="مشهد متحرك: رافعة تبني أعمدة سيفديم، وطائرة درون تمسح الموقع، ونظارة واقع افتراضي تنمذج منشأة، وحساسات إنترنت الأشياء تتبادل الإشارات">

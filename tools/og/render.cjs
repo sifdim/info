@@ -1,4 +1,4 @@
-// يرسم assets/img/sifdim/og-sifdim.png من og.html (يحتاج playwright)
+// يرسم assets/img/sifdim/og-sifdim-2027.png من og.html (يحتاج playwright)
 const { chromium } = require("playwright");
 const path = require("path");
 (async () => {
@@ -7,6 +7,6 @@ const path = require("path");
   await p.goto("file://" + path.join(__dirname, "og.html"));
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(300);
-  await p.screenshot({ path: path.join(__dirname, "../../assets/img/sifdim/og-sifdim.png") });
+  await p.screenshot({ path: path.join(__dirname, "../../assets/img/sifdim/og-sifdim-2027.png") });
   await b.close();
 })();

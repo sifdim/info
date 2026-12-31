@@ -41,7 +41,7 @@ layout: null
   <meta property="og:site_name" content="{{ L.brand_name | default: 'سيفديم' | escape }}">
   <meta property="og:title" content="{{ s.seo_title | escape }}">
   <meta property="og:description" content="{{ s.seo_description | escape }}">
-  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/sifdim/og-sifdim.png' | absolute_url }}">
+  <meta property="og:image" content="{{ s.og_image | default: '/assets/img/sifdim/og-sifdim-2027.png' | absolute_url }}">
 
   <link rel="icon" type="image/png" href="{{ s.favicon | default: '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
@@ -49,7 +49,7 @@ layout: null
   <link rel="stylesheet" href="{{ '/assets/css/brand.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/sifdim.css' | relative_url }}">
   {% include theme.html %}
-  {%- if s.umami_website_id != blank %}
+  {%- if s.umami_website_id.size > 0 %}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ s.umami_website_id }}"></script>
   {%- endif %}
 </head>
@@ -110,7 +110,7 @@ layout: null
     <p class="side">{{ about.label }}</p>
     <div>
       <p class="statement">{{ about.statement }}</p>
-      {%- if about.note != blank %}
+      {%- if about.note.size > 0 %}
       <p class="note">{{ about.note }}</p>
       {%- endif %}
       <div class="edge">
@@ -170,7 +170,7 @@ layout: null
           <span class="bar" aria-hidden="true"></span>
           <p class="tag">{{ e.tag }}</p>
           <h3>{{ e.title }}</h3>
-          {%- if e.note != blank %}
+          {%- if e.note.size > 0 %}
           <p class="first">{{ e.note }}</p>
           {%- endif %}
         </div>
@@ -184,6 +184,26 @@ layout: null
     </div>
   </div>
 </section>
+
+{%- when "ventures" %}
+{%- assign ventures = site.data.ventures %}
+{%- if ventures.items.size > 0 %}
+<section class="band warm" id="products">
+  <div class="wrap sec">
+    <p class="side">{{ ventures.label }}</p>
+    <div>
+      <h2>{{ ventures.title }}</h2>
+      <p class="note">{{ ventures.lead }}</p>
+      <ul class="ventures">
+        {%- for v in ventures.items %}
+        <li><a href="{{ v.url }}"><b>{{ v.name }}</b><span class="vt">{{ v.text }}</span><span class="vs">{{ v.status }}</span></a></li>
+        {%- endfor %}
+      </ul>
+      <a class="ventures-all" href="{{ ventures.store_url }}">{{ ventures.store_label }}</a>
+    </div>
+  </div>
+</section>
+{%- endif %}
 
 {%- when "kpis" %}
 <section class="band dark" id="kpis">
@@ -230,17 +250,17 @@ layout: null
     <p class="side">{{ partners.label }}</p>
     <div>
       <h2>{{ partners.title }}</h2>
-      {%- if partners.lead != blank %}
+      {%- if partners.lead.size > 0 %}
       <p class="note">{{ partners.lead }}</p>
       {%- endif %}
       <ul class="partners">
         {%- for pt in partners.items %}
         <li>
-          {%- if pt.url != blank %}<a href="{{ pt.url }}" target="_blank" rel="noopener">{% endif %}
-          {%- if pt.logo != blank %}<img src="{{ pt.logo | relative_url }}" alt="{{ pt.name }}" loading="lazy">{% endif %}
+          {%- if pt.url.size > 0 %}<a href="{{ pt.url }}" target="_blank" rel="noopener">{% endif %}
+          {%- if pt.logo.size > 0 %}<img src="{{ pt.logo | relative_url }}" alt="{{ pt.name }}" loading="lazy">{% endif %}
           <span class="pn">{{ pt.name }}</span>
-          {%- if pt.note != blank %}<span class="pt">{{ pt.note }}</span>{% endif %}
-          {%- if pt.url != blank %}</a>{% endif %}
+          {%- if pt.note.size > 0 %}<span class="pt">{{ pt.note }}</span>{% endif %}
+          {%- if pt.url.size > 0 %}</a>{% endif %}
         </li>
         {%- endfor %}
       </ul>
@@ -255,7 +275,7 @@ layout: null
     <p class="side">{{ gov.label }}</p>
     <div>
       <h2>{{ gov.title }}</h2>
-      {%- if gov.lead != blank %}
+      {%- if gov.lead.size > 0 %}
       <p class="note">{{ gov.lead }}</p>
       {%- endif %}
       {%- if gov.steps.size > 0 %}
@@ -284,7 +304,7 @@ layout: null
 <section class="band" id="founder">
   <div class="wrap sec">
     <p class="side">{{ founder.label }}</p>
-    <div class="founder{% if founder.photo != blank %} has-photo{% endif %}">
+    <div class="founder{% if founder.photo.size > 0 %} has-photo{% endif %}">
       <div>
         <h2>{{ founder.name }}</h2>
         <p class="statement">{{ founder.bio }}</p>
@@ -294,7 +314,7 @@ layout: null
           {%- endfor %}
         </ol>
       </div>
-      {%- if founder.photo != blank %}
+      {%- if founder.photo.size > 0 %}
       <figure class="portrait"><img src="{{ founder.photo | relative_url }}" alt="{{ founder.name }}"></figure>
       {%- endif %}
     </div>
@@ -309,10 +329,10 @@ layout: null
       <h2>{{ contact.title }}</h2>
       <p class="lead">{{ contact.lead }}</p>
       <div class="reach">
-        {%- if contact.email != blank %}
+        {%- if contact.email.size > 0 %}
         <div class="row"><span class="lbl">{{ L.email_label | default: 'البريد' }}</span><a class="big" id="mail" href="mailto:{{ contact.email }}">{{ contact.email }}</a><button type="button" class="btn ghost" id="copy" data-done="{{ L.copied | default: 'تم النسخ' }}">{{ L.copy_email | default: 'نسخ البريد' }}</button></div>
         {%- endif %}
-        {%- if contact.whatsapp_intl != blank %}
+        {%- if contact.whatsapp_intl.size > 0 %}
         <div class="row"><span class="lbl">{{ L.whatsapp_label | default: 'واتساب' }}</span><a class="big" href="https://wa.me/{{ contact.whatsapp_intl }}" target="_blank" rel="noopener">{{ contact.whatsapp }}</a><a class="btn" href="https://wa.me/{{ contact.whatsapp_intl }}" target="_blank" rel="noopener">{{ contact.whatsapp_button }}</a></div>
         {%- endif %}
       </div>

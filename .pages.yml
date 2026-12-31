@@ -113,6 +113,8 @@ content:
               label: الرؤية والقيم
             - name: model
               label: نموذج العمل
+            - name: ventures
+              label: منتجاتنا
             - name: kpis
               label: المؤشرات
             - name: roadmap
@@ -1215,6 +1217,26 @@ content:
           - name: text
             label: بقية الجملة
             type: string
+  - name: ventures
+    label: منتجاتنا
+    type: file
+    path: _data/ventures.yml
+    format: yaml
+    fields:
+      - { name: label, label: اسم القسم, type: string }
+      - { name: title, label: العنوان, type: string }
+      - { name: lead, label: سطر تعريفي, type: string }
+      - { name: store_label, label: كلام رابط المتجر, type: string }
+      - { name: store_url, label: رابط المتجر, type: string }
+      - name: items
+        label: المنتجات
+        type: object
+        list: true
+        fields:
+          - { name: name, label: الاسم, type: string }
+          - { name: text, label: الوصف, type: string }
+          - { name: status, label: الحالة, type: string }
+          - { name: url, label: الرابط, type: string }
   - name: partners
     label: الشركاء
     type: file
