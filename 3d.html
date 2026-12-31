@@ -28,7 +28,7 @@ permalink: /3d/
   <link rel="preload" href="{{ '/assets/3d/bixala-piece.glb' | relative_url }}" as="fetch" crossorigin>
   <script>self.ModelViewerElement = self.ModelViewerElement || {}; self.ModelViewerElement.dracoDecoderLocation = '{{ "/assets/js/vendor/draco/" | relative_url }}';</script>
   <script type="module" src="{{ '/assets/js/vendor/model-viewer.min.js' | relative_url }}"></script>
-  {%- if s.umami_website_id.size > 0 %}
+  {%- if s.umami_website_id != blank %}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ s.umami_website_id }}"></script>
   {%- endif %}
   <style>

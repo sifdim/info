@@ -90,7 +90,7 @@ permalink: /join/screen/
 
   <main class="main">
     <div>
-      {%- if J.event_show and J.event_label.size > 0 %}
+      {%- if J.event_show and J.event_label != blank %}
       <p class="kick"><i aria-hidden="true"></i>{{ J.event_label }}</p>
       {%- endif %}
       <h1>سجّل اهتمامك</h1>
@@ -109,7 +109,7 @@ permalink: /join/screen/
     </div>
   </main>
   {%- if BP.show %}
-  <p class="partner"><span>الشاشة بدعم من</span>{% if BP.logo.size > 0 %}<img src="{{ BP.logo | relative_url }}" alt="{{ BP.name }}">{% else %}<b>{{ BP.name }}</b>{% endif %}{% if BP.tagline.size > 0 %}<i aria-hidden="true"></i><span class="tg">{{ BP.tagline }}</span>{% endif %}</p>
+  <p class="partner"><span>الشاشة بدعم من</span>{% if BP.logo != blank %}<img src="{{ BP.logo | relative_url }}" alt="{{ BP.name }}">{% else %}<b>{{ BP.name }}</b>{% endif %}{% if BP.tagline != blank %}<i aria-hidden="true"></i><span class="tg">{{ BP.tagline }}</span>{% endif %}</p>
   {%- endif %}
 
   <footer class="foot"><img src="{{ '/assets/img/sifdim/pixels-band.svg' | relative_url }}" alt=""></footer>

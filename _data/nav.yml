@@ -7,10 +7,6 @@ items:
   url: '#model'
   highlight: false
   mobile: false
-- label: منتجاتنا
-  url: '#products'
-  highlight: false
-  mobile: false
 - label: الحوكمة
   url: '#governance'
   highlight: false

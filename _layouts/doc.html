@@ -39,7 +39,7 @@
       @bottom-right{width:18%;content:"{{ page.code }} · {{ page.version }}";font-family:'IBM Plex Sans Arabic',sans-serif;font-size:7.5pt;color:#5A5E75}
     }
   </style>
-  {%- if s.umami_website_id.size > 0 %}
+  {%- if s.umami_website_id != blank %}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ s.umami_website_id }}"></script>
   {%- endif %}
 </head>
@@ -66,7 +66,7 @@
         <button type="button" id="font-down" title="{{ L.font_smaller | default: 'تصغير الخط' }}" aria-label="{{ L.font_smaller | default: 'تصغير الخط' }}">ع−</button>
         <button type="button" id="font-up" title="{{ L.font_larger | default: 'تكبير الخط' }}" aria-label="{{ L.font_larger | default: 'تكبير الخط' }}">ع+</button>
       </div>
-      {%- if page.pdf.size > 0 %}
+      {%- if page.pdf != blank %}
       <a class="btn" href="{{ page.pdf | relative_url }}" download>{{ L.download_pdf | default: 'تنزيل PDF' }}</a>
       {%- else %}
       <button type="button" class="btn" id="save-pdf" title="{{ L.pdf_hint | default: 'في نافذة الطباعة اختر «حفظ بتنسيق PDF»' }}">{{ L.download_pdf | default: 'تنزيل PDF' }}</button>
@@ -100,9 +100,9 @@
       <span class="bar lh-rule" aria-hidden="true"></span>
 
       <div class="cover">
-        <p class="kind"><span>{{ page.kind }}</span>{% if draft %}<span class="chip draft">{{ L.draft_badge | default: 'مسودة بانتظار الاعتماد' }}</span>{% elsif page.status.size > 0 %}<span class="chip ok">{{ page.status }}</span>{% endif %}</p>
+        <p class="kind"><span>{{ page.kind }}</span>{% if draft %}<span class="chip draft">{{ L.draft_badge | default: 'مسودة بانتظار الاعتماد' }}</span>{% elsif page.status != blank %}<span class="chip ok">{{ page.status }}</span>{% endif %}</p>
         <h1>{{ page.title }}</h1>
-        {%- if page.summary.size > 0 %}
+        {%- if page.summary != blank %}
         <p class="summary">{{ page.summary }}</p>
         {%- endif %}
         <dl class="meta">
@@ -120,7 +120,7 @@
 
         {%- if page.raci.size > 0 %}
         <h2>{{ L.raci_title | default: 'مصفوفة المسؤوليات (RACI)' }}</h2>
-        {%- if L.raci_legend.size > 0 %}<p class="legend">{{ L.raci_legend }}</p>{% endif %}
+        {%- if L.raci_legend != blank %}<p class="legend">{{ L.raci_legend }}</p>{% endif %}
         <div class="table-wrap">
           <table>
             <thead><tr><th>{{ L.raci_activity | default: 'النشاط' }}</th><th>{{ L.raci_r | default: 'م' }}</th><th>{{ L.raci_a | default: 'ح' }}</th><th>{{ L.raci_c | default: 'ش' }}</th><th>{{ L.raci_i | default: 'ع' }}</th></tr></thead>

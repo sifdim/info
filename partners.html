@@ -34,7 +34,7 @@ permalink: /partners/
   <link rel="preload" href="{{ '/assets/fonts/IBMPlexSansArabic-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/IBMPlexSansArabic-Bold.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/brand.css' | relative_url }}">
-  {%- if s.umami_website_id.size > 0 %}
+  {%- if s.umami_website_id != blank %}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ s.umami_website_id }}"></script>
   {%- endif %}
   <style>
@@ -85,7 +85,7 @@ permalink: /partners/
 <div class="wrap">
   <header>
     <a href="{{ '/' | relative_url }}"><img src="{{ s.logo | default: '/assets/img/sifdim/logo-dark.svg' | relative_url }}" alt="سيفديم" height="34"></a>
-    {%- if P.badge.size > 0 %}<span class="badge">{{ P.badge }}</span>{% endif %}
+    {%- if P.badge != blank %}<span class="badge">{{ P.badge }}</span>{% endif %}
   </header>
 
   <main>
@@ -118,7 +118,7 @@ permalink: /partners/
     {%- if P.costs.size > 0 %}
     <section>
       <h2>{{ P.costs_title }}</h2>
-      {%- if P.costs_lead.size > 0 %}<p class="sub">{{ P.costs_lead }}</p>{% endif %}
+      {%- if P.costs_lead != blank %}<p class="sub">{{ P.costs_lead }}</p>{% endif %}
       <ul class="chips">{% for i in P.costs %}<li>{{ i }}</li>{% endfor %}</ul>
     </section>
     {%- endif %}
@@ -132,12 +132,12 @@ permalink: /partners/
 
     <div class="join">
       <h2>{{ P.join_title }}</h2>
-      {%- if P.join_text.size > 0 %}<p>{{ P.join_text }}</p>{% endif %}
+      {%- if P.join_text != blank %}<p>{{ P.join_text }}</p>{% endif %}
       <a class="cta" id="join" href="https://wa.me/{{ wa }}?text={{ P.join_message | url_encode }}" target="_blank" rel="noopener">
         {% include id-icon.html n="whatsapp" %}
         <span>{{ P.join_button | default: 'انضم عبر واتساب' }}</span>
       </a>
-      {%- if P.terms_note.size > 0 %}<p class="terms">{{ P.terms_note }}</p>{% endif %}
+      {%- if P.terms_note != blank %}<p class="terms">{{ P.terms_note }}</p>{% endif %}
     </div>
   </main>
 

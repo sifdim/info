@@ -50,18 +50,18 @@ permalink: /saq/
 </head>
 <body>
 <main class="wrap">
-  {%- if P.logo_light.size > 0 %}
+  {%- if P.logo_light != blank %}
   <img class="logo" src="{{ P.logo_light | relative_url }}" alt="{{ P.name }}">
   {%- else %}
   <h1 class="name">{{ P.name }}</h1>
   {%- endif %}
-  {%- if P.logo_light.size > 0 %}<h1 class="name" style="font-size:24px">{{ P.name }}</h1>{% endif %}
+  {%- if P.logo_light != blank %}<h1 class="name" style="font-size:24px">{{ P.name }}</h1>{% endif %}
   <p class="tag">{{ P.tagline }}</p>
 
   <section class="offer" aria-label="عرض زوار بوث بِكسلة">
     <p class="k">هدية من بوث بِكسلة</p>
     <p class="t">{{ P.offer }}</p>
-    {%- if P.code.size > 0 %}
+    {%- if P.code != blank %}
     <p class="code" aria-label="كود الخصم">{{ P.code }}</p>
     <p class="h">اذكر الكود أو أرسل صورة الكرت المختوم عند الطلب</p>
     {%- endif %}
@@ -72,13 +72,13 @@ permalink: /saq/
       <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.76 4.88-1.28A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-2.9.76.78-2.83-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06a6.73 6.73 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.87 4.87 0 0 0 1.02 2.58 11.13 11.13 0 0 0 4.27 3.77c1.59.69 2.21.75 3 .63.49-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
       اطلب عبر الواتساب
     </a>
-    {%- if P.maps.size > 0 %}
+    {%- if P.maps != blank %}
     <a class="btn map" href="{{ P.maps }}" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
       موقع المحل على الخريطة
     </a>
     {%- endif %}
-    {%- if P.instagram.size > 0 %}
+    {%- if P.instagram != blank %}
     <a class="btn ig" href="{{ P.instagram }}" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
       تابع أعمالنا على إنستقرام

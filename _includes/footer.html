@@ -8,28 +8,28 @@
   <div class="wrap licenses" id="licenses">
     <div class="lic-head">
       <p class="lic-title">{{ lic.label }}</p>
-      {%- if lic.note.size > 0 %}<p class="lic-note">{{ lic.note }}</p>{% endif %}
+      {%- if lic.note != blank %}<p class="lic-note">{{ lic.note }}</p>{% endif %}
     </div>
     <ul class="lic-list">
       {%- for l in lic.items %}
       {%- assign href = l.file | default: l.url -%}
       <li>
-        {%- if href.size > 0 %}
-        <a class="lic" href="{% if l.file.size > 0 %}{{ l.file | relative_url }}{% else %}{{ l.url }}{% endif %}" target="_blank" rel="noopener" title="{{ L.lic_open | default: 'عرض الشهادة' }}: {{ l.name }}">
+        {%- if href != blank %}
+        <a class="lic" href="{% if l.file != blank %}{{ l.file | relative_url }}{% else %}{{ l.url }}{% endif %}" target="_blank" rel="noopener" title="{{ L.lic_open | default: 'عرض الشهادة' }}: {{ l.name }}">
         {%- else %}
         <div class="lic">
         {%- endif %}
-          {%- if l.logo.size > 0 %}
+          {%- if l.logo != blank %}
           <span class="lic-logo"><img src="{{ l.logo | relative_url }}" alt="{{ l.issuer }}" loading="lazy"></span>
           {%- endif %}
           <span class="lic-body">
             <span class="lic-name">{{ l.name }}</span>
             <span class="lic-issuer">{{ l.issuer }}</span>
             <span class="lic-num"><small>{{ l.number_label }}</small><b>{{ l.number }}</b></span>
-            {%- if l.expiry and l.expiry != '' %}<span class="lic-exp">{{ L.lic_valid_until | default: 'سارية حتى' }} {{ l.expiry }}</span>{% endif %}
+            {%- if l.expiry != blank %}<span class="lic-exp">{{ L.lic_valid_until | default: 'سارية حتى' }} {{ l.expiry }}</span>{% endif %}
           </span>
-          {%- if href.size > 0 %}<span class="lic-open">{{ L.lic_open | default: 'عرض الشهادة' }}</span>{% endif %}
-        {%- if href.size > 0 %}
+          {%- if href != blank %}<span class="lic-open">{{ L.lic_open | default: 'عرض الشهادة' }}</span>{% endif %}
+        {%- if href != blank %}
         </a>
         {%- else %}
         </div>

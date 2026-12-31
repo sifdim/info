@@ -32,7 +32,7 @@ permalink: /docs/
   <link rel="stylesheet" href="{{ '/assets/css/sifdim.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/docs.css' | relative_url }}">
   {% include theme.html %}
-  {%- if s.umami_website_id.size > 0 %}
+  {%- if s.umami_website_id != blank %}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ s.umami_website_id }}"></script>
   {%- endif %}
 </head>
