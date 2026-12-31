@@ -196,7 +196,7 @@ layout: null
       <p class="note">{{ ventures.lead }}</p>
       <ul class="ventures">
         {%- for v in ventures.items %}
-        <li><a href="{{ v.url }}"><b>{{ v.name }}</b><span class="vt">{{ v.text }}</span><span class="vs">{{ v.status }}</span></a></li>
+        <li><a href="{{ v.url }}"><b>{% if v.icon.size > 0 %}<img src="{{ v.icon }}" alt="" width="44" height="44" loading="lazy">{% endif %}{{ v.name }}</b><span class="vt">{{ v.text }}</span><span class="vs">{{ v.status }}</span></a></li>
         {%- endfor %}
       </ul>
       <a class="ventures-all" href="{{ ventures.store_url }}">{{ ventures.store_label }}</a>
