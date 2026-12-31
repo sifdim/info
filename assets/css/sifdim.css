@@ -42,7 +42,7 @@ a{color:inherit}
 .sigil .m3{clip-path:inset(44% 65.5% 0 0);animation:mk-tail .9s ease-out 1.9s both}
 .sigil .px{position:absolute;width:var(--s,9px);height:var(--s,9px);left:var(--x);bottom:var(--y);background:var(--sifdim-gold);animation:px-go 1.4s cubic-bezier(.2,.7,.3,1) var(--d,2.1s) both}
 .verbs{position:absolute;inset-inline:0;bottom:0;display:flex;justify-content:center;gap:clamp(22px,4vw,44px)}
-.verbs span{font-size:clamp(17px,1.8vw,22px);font-weight:600;color:#F1EFE7;animation:verb-on .6s ease both;white-space:nowrap}
+.verbs span{background:#141A3A;padding:0 9px;border-radius:6px;font-size:clamp(17px,1.8vw,22px);font-weight:600;color:#F1EFE7;animation:verb-on .6s ease both;white-space:nowrap}
 .verbs .v1{animation-delay:.75s}
 .verbs .v2{animation-delay:1.35s}
 .verbs .v3{animation-delay:2.1s;color:var(--rose,#EFB0BC)}
@@ -300,3 +300,14 @@ footer .wrap.foot-line{padding-block:16px 36px}
   footer .wrap.foot-links{padding-block:16px 0;gap:0 24px}
   .nav a{padding-block:10px}
 }
+
+/* منتجاتنا */
+.ventures{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line,rgba(20,26,58,.16))}
+.ventures li{border-bottom:1px solid var(--line,rgba(20,26,58,.16))}
+.ventures a{display:grid;grid-template-columns:minmax(130px,.6fr) minmax(0,2fr) auto;gap:6px 28px;align-items:baseline;padding:20px 0;color:inherit;text-decoration:none}
+.ventures b{font-size:clamp(20px,2vw,24px);line-height:1.5;color:var(--ink)}
+.ventures .vt{font-size:16.5px;line-height:1.75}
+.ventures .vs{font-size:14.5px;font-weight:600;color:var(--accent-ink);white-space:nowrap}
+.ventures a:hover b{text-decoration:underline;text-underline-offset:6px}
+.ventures-all{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:10px 26px;border-radius:999px;background:var(--sifdim-navy);color:#F1EFE7;font-weight:600;text-decoration:none}
+@media (max-width:700px){.ventures a{grid-template-columns:minmax(0,1fr) auto}.ventures .vt{grid-column:1 / -1;grid-row:2}}

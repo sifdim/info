@@ -1,4 +1,4 @@
-maintenance: true
+maintenance: false
 maintenance_badge: نعمل على التطوير
 maintenance_title: تحت الإنشاء
 maintenance_text: >-
@@ -21,14 +21,13 @@ sections:
   - path
   - vision
   - model
-  - kpis
+  - ventures
   - roadmap
-  - partners
   - governance
   - founder
   - contact
 show_licenses: true
-beta: true
+beta: false
 seo_title: سيفديم | نوقظ قدرات المجتمع، ونمكّنها، ثم نطلقها
 seo_description: >-
   منظومة سيفديم للحلول المبتكرة: مظلة مؤسسية لتشغيل أبناء المجتمع في العمل الحر

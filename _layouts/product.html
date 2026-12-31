@@ -10,7 +10,7 @@
 
 {%- comment -%} يوتيوب: يقبل روابط watch?v= و youtu.be و shorts {%- endcomment -%}
 {%- assign yt = '' -%}
-{%- if m.video != blank -%}
+{%- if m.video.size > 0 -%}
   {%- if m.video contains 'youtu.be/' -%}{%- assign yt = m.video | split: 'youtu.be/' | last | split: '?' | first -%}
   {%- elsif m.video contains 'shorts/' -%}{%- assign yt = m.video | split: 'shorts/' | last | split: '?' | first -%}
   {%- elsif m.video contains 'v=' -%}{%- assign yt = m.video | split: 'v=' | last | split: '&' | first -%}
@@ -35,9 +35,9 @@
 <meta property="og:type" content="product">
 <meta property="og:title" content="{{ m.name | escape }} · {{ m.farm | default: m.farmer | escape }}">
 <meta property="og:description" content="{{ m.summary | escape }}">
-{%- if m.cover != blank %}<meta property="og:image" content="{{ m.cover | absolute_url }}">{% endif %}
+{%- if m.cover.size > 0 %}<meta property="og:image" content="{{ m.cover | absolute_url }}">{% endif %}
 <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
-{%- if s.umami_website_id != blank %}
+{%- if s.umami_website_id.size > 0 %}
 <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ s.umami_website_id }}"></script>
 {%- endif %}
 <style>
@@ -99,17 +99,17 @@ footer img{height:26px;width:auto;display:block}
 <body>
 <main>
   <div class="cover">
-    {%- if m.cover != blank %}<img src="{{ m.cover | relative_url }}" alt="{{ m.name | escape }}" fetchpriority="high">{% else %}<span class="ph" aria-hidden="true">{{ m.name | slice: 0, 1 }}</span>{% endif %}
-    {%- if region != blank %}<span class="region"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg>{{ region }}</span>{% endif %}
+    {%- if m.cover.size > 0 %}<img src="{{ m.cover | relative_url }}" alt="{{ m.name | escape }}" fetchpriority="high">{% else %}<span class="ph" aria-hidden="true">{{ m.name | slice: 0, 1 }}</span>{% endif %}
+    {%- if region.size > 0 %}<span class="region"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg>{{ region }}</span>{% endif %}
   </div>
 
   <div class="wrap">
     <h1>{{ m.name }}</h1>
-    {%- if m.farmer != blank or m.farm != blank %}<div class="by">{% if m.farm != blank %}<b>{{ m.farm }}</b>{% endif %}{% if m.farm != blank and m.farmer != blank %} · {% endif %}{{ m.farmer }}</div>{% endif %}
-    {%- if m.badges.size > 0 %}<div class="badges">{% for b in m.badges %}{% if b != blank %}<span>{{ b }}</span>{% endif %}{% endfor %}</div>{% endif %}
-    {%- if m.summary != blank %}<p class="summary">{{ m.summary }}</p>{% endif %}
+    {%- if m.farmer.size > 0 or m.farm.size > 0 %}<div class="by">{% if m.farm.size > 0 %}<b>{{ m.farm }}</b>{% endif %}{% if m.farm.size > 0 and m.farmer.size > 0 %} · {% endif %}{{ m.farmer }}</div>{% endif %}
+    {%- if m.badges.size > 0 %}<div class="badges">{% for b in m.badges %}{% if b.size > 0 %}<span>{{ b }}</span>{% endif %}{% endfor %}</div>{% endif %}
+    {%- if m.summary.size > 0 %}<p class="summary">{{ m.summary }}</p>{% endif %}
 
-    {%- if yt != blank %}
+    {%- if yt.size > 0 %}
     <section>
       <button class="video" type="button" id="video" data-id="{{ yt }}" aria-label="{{ P.video_label | default: 'شاهد الفيديو' }}">
         <img src="https://i.ytimg.com/vi/{{ yt }}/hqdefault.jpg" alt="" loading="lazy">
@@ -118,34 +118,34 @@ footer img{height:26px;width:auto;display:block}
     </section>
     {%- endif %}
 
-    {%- if m.story != blank %}<section><h2>{{ P.story_title | default: 'حكاية المنتج' }}</h2><p>{{ m.story }}</p></section>{% endif %}
-    {%- if m.how != blank %}<section><h2>{{ P.how_title | default: 'كيف نزرعه' }}</h2><p>{{ m.how }}</p></section>{% endif %}
+    {%- if m.story.size > 0 %}<section><h2>{{ P.story_title | default: 'حكاية المنتج' }}</h2><p>{{ m.story }}</p></section>{% endif %}
+    {%- if m.how.size > 0 %}<section><h2>{{ P.how_title | default: 'كيف نزرعه' }}</h2><p>{{ m.how }}</p></section>{% endif %}
 
     {%- if m.gallery.size > 0 %}
     <section><h2>{{ P.gallery_title | default: 'صور' }}</h2>
-      <div class="gallery">{% for g in m.gallery %}{% if g != blank %}<a href="{{ g | relative_url }}" target="_blank" rel="noopener"><img src="{{ g | relative_url }}" alt="{{ m.name | escape }}" loading="lazy"></a>{% endif %}{% endfor %}</div>
+      <div class="gallery">{% for g in m.gallery %}{% if g.size > 0 %}<a href="{{ g | relative_url }}" target="_blank" rel="noopener"><img src="{{ g | relative_url }}" alt="{{ m.name | escape }}" loading="lazy"></a>{% endif %}{% endfor %}</div>
     </section>
     {%- endif %}
 
     {%- if m.details.size > 0 %}
     <section><h2>{{ P.details_title | default: 'تفاصيل' }}</h2>
-      <dl class="details">{% for d in m.details %}{% if d.label != blank and d.value != blank %}<dt>{{ d.label }}</dt><dd>{{ d.value }}</dd>{% endif %}{% endfor %}</dl>
+      <dl class="details">{% for d in m.details %}{% if d.label.size > 0 and d.value.size > 0 %}<dt>{{ d.label }}</dt><dd>{{ d.value }}</dd>{% endif %}{% endfor %}</dl>
     </section>
     {%- endif %}
 
     <div class="row{% if m.map == blank %} one{% endif %}">
-      {%- if m.map != blank %}<a class="btn" href="{{ m.map }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>{{ P.map_label | default: 'الموقع' }}</a>{% endif %}
+      {%- if m.map.size > 0 %}<a class="btn" href="{{ m.map }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>{{ P.map_label | default: 'الموقع' }}</a>{% endif %}
       <button class="btn" type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>{{ P.share_label | default: 'مشاركة' }}</button>
     </div>
   </div>
 
   <footer>
-    <a href="{{ P.service_url | default: 'https://sifdim.sa' }}">{% if P.sifdim_logo != blank %}<img src="{{ P.sifdim_logo | relative_url }}" alt="سيفديم">{% endif %}<span>{{ P.service_line | default: 'صفحة منتج من سيفديم' }}</span></a>
+    <a href="{{ P.service_url | default: 'https://sifdim.sa' }}">{% if P.sifdim_logo.size > 0 %}<img src="{{ P.sifdim_logo | relative_url }}" alt="سيفديم">{% endif %}<span>{{ P.service_line | default: 'صفحة منتج من سيفديم' }}</span></a>
     {% include legal-links.html %}
   </footer>
 </main>
 
-{%- if wa != blank %}
+{%- if wa.size > 0 %}
 <div class="bar"><a class="btn" id="order" href="https://wa.me/{{ wa }}?text={{ msg | url_encode | replace: '+', '%20' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>{{ P.order_label | default: 'اطلب عبر واتساب' }}</a></div>
 {%- endif %}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

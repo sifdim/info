@@ -34,7 +34,7 @@ permalink: /pricing/
   <link rel="preload" href="{{ '/assets/fonts/IBMPlexSansArabic-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/IBMPlexSansArabic-Bold.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/brand.css' | relative_url }}">
-  {%- if s.umami_website_id != blank %}
+  {%- if s.umami_website_id.size > 0 %}
   <script defer src="https://cloud.umami.is/script.js" data-website-id="{{ s.umami_website_id }}"></script>
   {%- endif %}
   <style>
@@ -93,13 +93,13 @@ permalink: /pricing/
 <div class="wrap">
   <header>
     <a href="{{ '/' | relative_url }}"><img src="{{ s.logo | default: '/assets/img/sifdim/logo-dark.svg' | relative_url }}" alt="سيفديم" height="34"></a>
-    {%- if P.badge != blank %}<span class="badge">{{ P.badge }}</span>{% endif %}
+    {%- if P.badge.size > 0 %}<span class="badge">{{ P.badge }}</span>{% endif %}
   </header>
 
   <main>
     <div class="hero">
       <h1>{{ P.title }}</h1>
-      {%- if P.intro != blank %}<p class="lead">{{ P.intro }}</p>{% endif %}
+      {%- if P.intro.size > 0 %}<p class="lead">{{ P.intro }}</p>{% endif %}
     </div>
 
     {%- if P.packages.size > 0 %}
@@ -109,7 +109,7 @@ permalink: /pricing/
         {%- for k in P.packages %}
         <article>
           <div class="top"><h3>{{ k.name }}</h3><span class="price">{{ k.price }}<small>{{ P.currency | default: 'ريال' }}</small></span></div>
-          {%- if k.period != blank or k.updates != blank %}<p class="meta">{{ k.period }}{% if k.period != blank and k.updates != blank %} · {% endif %}{{ k.updates }}</p>{% endif %}
+          {%- if k.period.size > 0 or k.updates.size > 0 %}<p class="meta">{{ k.period }}{% if k.period.size > 0 and k.updates.size > 0 %} · {% endif %}{{ k.updates }}</p>{% endif %}
           {%- if k.includes.size > 0 %}<ul>{% for i in k.includes %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
         </article>
         {%- endfor %}
@@ -117,7 +117,7 @@ permalink: /pricing/
     </section>
     {%- endif %}
 
-    {%- if P.business_title != blank %}
+    {%- if P.business_title.size > 0 %}
     <section>
       <h2>{{ P.business_title }}</h2>
       <p class="sub" style="color:var(--txt)">{{ P.business_text }}</p>
